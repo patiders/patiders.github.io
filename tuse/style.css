@@ -131,3 +131,24 @@ button.item:hover,.item.hov:hover{background:color-mix(in srgb,var(--ink) 4%,tra
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:1180px){.dockbar{gap:6px 12px}.page{padding:26px 28px}.dockbar input[type=range]{width:66px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Tuş boyu ve dokunmatik */
+#tusKap{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+#keys{width:calc(100% * var(--boy,1))}
+.piano{height:min(46vh,calc(clamp(140px,24vh,214px) * (.7 + .3 * var(--boy,1))))}
+.kay{min-width:44px;min-height:40px}.boyKutu{gap:8px}[hidden]{display:none!important}
+#keys button{-webkit-user-select:none;-webkit-touch-callout:none}
+@media (max-width:700px),(max-height:480px){
+  html,body{height:100dvh}
+  .app{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
+  nav{grid-row:auto;flex-direction:row;align-items:center;overflow-x:auto;margin:0;padding:6px 8px;scrollbar-width:none}
+  nav button,nav a{flex:none;white-space:nowrap}nav .foot,nav .brand{display:none}
+  #dock{border-left:0}.page{padding:18px 16px}.lesson{padding:14px 16px}.stage{padding:10px 0;gap:10px}
+  .dockbar{flex-wrap:nowrap;overflow-x:auto;padding:8px 10px;scrollbar-width:none}.dockbar>*{flex:none}.dockbar .sp{margin-left:0}
+  #boyAyar{width:110px}
+  .home{grid-template-columns:minmax(0,1fr)}.next{flex-wrap:wrap}.page .btn{flex:none}.item{gap:10px}.over .panel{min-width:0}
+  .player .bar{padding:8px 12px}.player .bar~.bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.player .bar~.bar>*{flex:none}
+}
+@media (max-height:480px){
+  .piano{height:118px}.app:has(.player){grid-template-rows:minmax(0,1fr) auto}.app:has(.player) nav,.player .bar~.bar{display:none}.player .bar{flex-wrap:nowrap;padding:4px 12px}.dockbar{padding:4px 10px}
+}

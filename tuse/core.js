@@ -19,7 +19,7 @@ function h(tag, props, ...kids) {
 
 const KEY = 'tuse.v1';
 const DEFAULTS = {
-  set: { theme: 'sistem', volume: .8, reverb: .35, instrument: 'piyano', layout: 'kolay', view: 'piyano', names: 'solfej', labels: 'ikisi', goal: 10, accomp: true, bpm: 80 },
+  set: { theme: 'sistem', volume: .8, reverb: .35, instrument: 'piyano', layout: 'kolay', view: 'piyano', names: 'solfej', labels: 'ikisi', goal: 10, accomp: true, bpm: 80, boy: 0 },
   best: {}, lessons: {}, days: {}, games: {}, custom: [], recs: []
 };
 function mergeStore(o) {
@@ -100,7 +100,7 @@ const Piano = {
         box.append(el); this.els.set(M, [el]);
       }
     }
-    this.paintHints();
+    this.boyut(); this.paintHints();
     $('#layoutSeg')?.paint(this.layout);
     for (const b of document.querySelectorAll('#layoutSeg button')) b.disabled = !!this.force;
     for (const id of ['#viewSeg', '#octBox']) if ($(id)) $(id).hidden = this.lock;
@@ -110,10 +110,19 @@ const Piano = {
     if (force === this.force && !!lock === this.lock) return;
     releaseAll(); this.force = force; this.lock = !!lock; if (lock) this.shift = 0; this.render();
   },
+  // Tuş boyu: 0 = seçilmedi, dar ekranda kendiliğinden büyük açılır
+  get boy() { const b = S().boy; return b >= 1 && b <= 3 ? b : innerWidth < 700 ? 1.8 : 1; },
+  boyut() {
+    const k = $('#tusKap'); if (!k) return; const orta = k.scrollWidth ? (k.scrollLeft + k.clientWidth / 2) / k.scrollWidth : 0;
+    k.style.setProperty('--boy', this.boy); k.scrollLeft = orta * k.scrollWidth - k.clientWidth / 2;
+    for (const b of document.querySelectorAll('.kay')) b.hidden = k.scrollWidth <= k.clientWidth + 2; if ($('#boyAyar')) $('#boyAyar').value = this.boy; if (this.hints[0]) this.goster(this.hints[0].m); view.ciz?.();
+  },
+  kaydir(y) { const k = $('#tusKap'); k.scrollBy({ left: y * k.clientWidth * .6, behavior: 'smooth' }); },
+  goster(m) { const e = this.els.get(m)?.[0], k = $('#tusKap'); if (!e || !k || k.scrollWidth <= k.clientWidth + 2) return; const r = e.getBoundingClientRect(), s = k.getBoundingClientRect(); if (r.left < s.left || r.right > s.right) k.scrollLeft += r.left - s.left - (s.width - r.width) / 2; },
   setShift(n) { if (this.lock) return; n = Math.max(-2, Math.min(2, n)); if (n !== this.shift) { releaseAll(); this.shift = n; this.render(); } },
   cls(m, c, on) { for (const e of this.els.get(m) || []) e.classList.toggle(c, on); },
   hint(list) { for (const x of this.hints) this.cls(x.m, x.left ? 'hintl' : 'hint', false); this.hints = list; this.paintHints(); },
-  paintHints() { for (const x of this.hints) this.cls(x.m, x.left ? 'hintl' : 'hint', true); },
+  paintHints() { if (this.hints[0]) this.goster(this.hints[0].m); for (const x of this.hints) this.cls(x.m, x.left ? 'hintl' : 'hint', true); },
   flash(m, c, ms) { this.cls(m, c, true); const k = m + c; clearTimeout(this.marks.get(k)); this.marks.set(k, setTimeout(() => this.cls(m, c, false), ms)); },
   clear() { for (const t of this.marks.values()) clearTimeout(t); this.marks.clear(); for (const m of this.els.keys()) for (const c of ['on', 'onl', 'bad']) this.cls(m, c, false); this.hint([]); }
 };
@@ -152,8 +161,9 @@ addEventListener('blur', () => { releaseAll(); view.blur?.(); });
 // Fareyle tıklanan düğme odağı tutmasın; Enter ve Boşluk çalmaya ayrılı.
 addEventListener('click', e => { if (e.detail > 0) e.target.closest('button,input[type=range],input[type=checkbox]')?.blur(); });
 addEventListener('change', e => { if (e.target.tagName === 'SELECT') e.target.blur(); });
-addEventListener('pointerup', () => release('mouse'));
-addEventListener('pointercancel', () => release('mouse'));
+addEventListener('pointerup', e => release('p' + e.pointerId));
+addEventListener('pointercancel', e => release('p' + e.pointerId));
+addEventListener('resize', () => Piano.boyut());
 
 let midiCount = 0;
 function connectMidi() {
@@ -189,11 +199,12 @@ const clampNum = (v, a, b, d) => { v = parseFloat(v); return Number.isFinite(v) 
 function buildDock() {
   const set = (k, v) => { S()[k] = v; save(); };
   const keys = h('div', { id: 'keys' });
-  keys.addEventListener('pointerdown', e => { const k = e.target.closest('[data-m]'); if (k) { e.preventDefault(); press('mouse', +k.dataset.m); } });
-  keys.addEventListener('pointerover', e => { const k = e.target.closest('[data-m]'); if (k && e.buttons === 1 && held.has('mouse')) { release('mouse'); press('mouse', +k.dataset.m); } });
+  keys.addEventListener('pointerdown', e => { const k = e.target.closest('[data-m]'); if (k) { e.preventDefault(); if (k.hasPointerCapture?.(e.pointerId)) k.releasePointerCapture(e.pointerId); press('p' + e.pointerId, +k.dataset.m); } });
+  keys.addEventListener('pointerover', e => { const k = e.target.closest('[data-m]'); const p = 'p' + e.pointerId; if (k && e.buttons === 1 && held.has(p)) { release(p); press(p, +k.dataset.m); } });
   const lay = seg([['kolay', 'Kolay'], ['genis', 'Geniş']], S().layout, v => { releaseAll(); set('layout', v); Piano.render(); view.layout?.(); }, 'Tuş düzeni'); lay.id = 'layoutSeg';
   const vw = seg([['piyano', 'Piyano'], ['qklavye', 'Q klavye']], S().view, v => { set('view', v); Piano.render(); }, 'Görünüm'); vw.id = 'viewSeg';
-  $('#dock').replaceChildren(h('div', { class: 'felt' }), keys, h('div', { class: 'dockbar' },
+  $('#dock').replaceChildren(h('div', { class: 'felt' }), h('div', { id: 'tusKap', onscroll: () => view.ciz?.() }, keys), h('div', { class: 'dockbar' },
+    h('span', { class: 'row boyKutu' }, h('button', { class: 'btn sm kay', 'aria-label': 'Tuşları sola kaydır', onclick: () => Piano.kaydir(-1) }, '◀'), h('label', {}, 'Tuş boyu', h('input', { id: 'boyAyar', type: 'range', min: 1, max: 3, step: .1, value: Piano.boy, oninput: e => { set('boy', +e.target.value); Piano.boyut(); } })), h('button', { class: 'btn sm kay', 'aria-label': 'Tuşları sağa kaydır', onclick: () => Piano.kaydir(1) }, '▶')),
     vw, lay,
     h('span', { id: 'octBox', class: 'row' }, h('button', { class: 'btn sm', 'aria-label': 'Bir oktav kalın', onclick: () => Piano.setShift(Piano.shift - 1) }, '−'), h('span', { class: 'small mute' }, 'Oktav ', h('span', { id: 'oct' }, '0')), h('button', { class: 'btn sm', 'aria-label': 'Bir oktav ince', onclick: () => Piano.setShift(Piano.shift + 1) }, '+')),
     h('button', { id: 'pedal', class: 'btn sm', 'aria-pressed': false, title: 'Boşluk tuşuna basılı tut', onpointerdown: () => pedal(true), onpointerup: () => pedal(false), onpointerleave: () => pedal(false) }, 'Pedal: Boşluk'),

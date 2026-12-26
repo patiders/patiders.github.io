@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patiders Ehliyet: ücretsiz sınav hazırlığı</title>
+<meta name="description" content="Ücretsiz ehliyet sınavı hazırlığı: deneme sınavları, videolu sorular, levhalar ve konu anlatımı.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../simgeler/ehliyet.svg" type="image/svg+xml">
+<script src="../tema.js"></script>
+<style>
+:root{--bg:#fff;--kart:#f5f5f5;--ink:#111;--soft:#5c5c5c;--cizgi:#e4e4e4;--mavi:#0b57a4;--link:#0b57a4;--sari:#ffc72c;--ok:#0b7a43;--okz:#e6f5ec;--no:#b81219;--noz:#fdecec;color-scheme:light}
+:root[data-tema=siyah]{--bg:#0a0a0a;--kart:#181818;--ink:#f6f6f6;--soft:#a6a6a6;--cizgi:#2c2c2c;--mavi:#1a68b8;--link:#8dc0f5;--ok:#5fd695;--okz:#10291c;--no:#ff8f8f;--noz:#321618;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-align:left;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+header div,main,footer{max-width:720px;margin:auto;padding-inline:20px}
+header div{padding-block:18px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header a{color:var(--soft);font-size:15px;text-decoration:none;padding:8px 0}header a:hover{color:var(--ink)}
+header button{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;padding:4px 0}
+main{padding-block:28px 48px}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.1;letter-spacing:-.025em;margin:0 0 10px;text-wrap:balance}h2{font-size:18px;margin:36px 0 12px}
+p{margin:0 0 12px}.soft{color:var(--soft)}.kart{background:var(--kart);border-radius:18px;padding:20px}
+.tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tab{background:var(--mavi);color:#fff;border-radius:18px;padding:16px 18px;min-height:128px;display:flex;flex-direction:column;justify-content:space-between}
+.tab b{font-size:44px;line-height:1;letter-spacing:-.03em}.tab span{font-size:14px;line-height:1.35}.tab:hover{filter:brightness(1.12)}
+.sat{display:flex;align-items:center;gap:16px;width:100%;padding:12px 0;min-height:68px}.sat svg{width:44px;height:44px;flex:none}.sat+.sat{border-top:1px solid var(--cizgi)}
+.sat b{display:block;line-height:1.3}.sat span span{color:var(--soft);font-size:15px}.sat:hover b{color:var(--link)}
+.liste{display:grid}.liste>button,.liste details{border-top:1px solid var(--cizgi);padding:16px 0;width:100%}.liste>:last-child{border-bottom:1px solid var(--cizgi)}
+summary{cursor:pointer;font-weight:600}details[open] summary{margin-bottom:12px}
+.btn{background:var(--ink);color:var(--bg);font-weight:600;border-radius:14px;padding:12px 22px;min-height:50px;text-align:center}.btn.iki{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--soft)}
+.sira{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.ust{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--soft);margin-bottom:10px;font-variant-numeric:tabular-nums}
+.bar{height:4px;background:var(--cizgi);border-radius:3px;margin-bottom:26px;overflow:hidden}.bar i{display:block;height:100%;background:var(--link)}
+.soru{font-size:22px;font-weight:600;line-height:1.35;margin:0 0 20px;text-wrap:pretty}
+.sik{display:flex;gap:14px;width:100%;border:1px solid var(--cizgi);border-radius:14px;padding:14px 16px;margin-bottom:10px;min-height:54px}
+.sik b{color:var(--soft);min-width:18px}.sik:not(:disabled):hover{border-color:var(--ink)}.sik.sec{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}.sik:disabled{cursor:default;color:inherit}
+.sik.d{border-color:var(--ok);background:var(--okz)}.sik.y{border-color:var(--no);background:var(--noz)}
+.son{border-radius:14px;padding:16px 18px;margin-top:16px;background:var(--okz)}.son.y{background:var(--noz)}.son p:last-child{margin:0}
+.ders{margin-top:12px}.ders h3{margin:0 0 8px;font-size:19px}.kart ol,.kart ul,details ol,details ul{padding-left:22px;margin:0 0 12px}.kart>:last-child{margin-bottom:0}
+.levha{width:min(190px,50vw);margin:0 auto 24px}.levha svg{display:block}.kl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px 16px;font-size:15px;line-height:1.4;text-align:center}.kl .kart{background:none;padding:0}.kl svg{width:84px;display:block;margin:0 auto 10px}
+canvas{width:100%;display:block;border-radius:18px;background:#6d8a5c}.vk{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 22px}.vk button{border:1px solid var(--cizgi);border-radius:99px;padding:8px 16px;font-size:15px;min-height:42px}
+.puan{font-size:76px;font-weight:700;letter-spacing:-.04em;line-height:1;margin:4px 0 8px}
+footer{padding-bottom:40px;font-size:14px;color:var(--soft)}footer a{color:inherit}
+@media(max-width:480px){.tests{gap:8px}.tab{padding:14px 12px;min-height:118px}.tab span{font-size:13px}.soru{font-size:20px}}
+</style></head><body>
+<header><div><button onclick="ana()"><img src="../simgeler/ehliyet.svg" alt="" width="32" height="32">Ehliyet</button><a href="../index.html">← Tüm uygulamalar</a></div></header>
+<main id="m"></main>
+<footer>Sorular, sınav konularına göre bu uygulama için özgün olarak hazırlanmıştır; MEB’in resmî uygulaması değildir. Kurallar değişebilir, kesin bilgi için sürücü kursuna ve <a href="https://odsgm.meb.gov.tr">odsgm.meb.gov.tr</a> adresine bak.</footer>
+<script>
+// SORU EKLEME: her satır -> konu|soru|DOĞRU şık|yanlış|yanlış|yanlış|kısa açıklama  (şıklar uygulamada karışır)
+const DERS={T:'Trafik ve Çevre',I:'İlk Yardım',M:'Araç Tekniği',A:'Trafik Adabı'};
+const KONU={
+kavsak:['T','Kavşakta geçiş hakkı','<p>Kavşağa geldiğinde şu sırayla düşün:</p><ol><li><b>Polis</b> var mı? Varsa onun dediği olur.</li><li>Yoksa <b>ışık</b> var mı? Işığa uy.</li><li>Yoksa <b>levha</b> var mı? DUR ya da YOL VER sendeyse bekle, ana yoldaki geçer.</li><li>Hiçbiri yoksa kavşak <b>kontrolsüzdür</b>: motorlu araçlar <b>sağdan gelene</b> yol verir.</li></ol><p>Ek kurallar: Dönen araç, düz gidene yol verir. Dönel kavşakta <b>içerideki</b> araç önceliklidir. Motorsuz araçlar motorlu araçlara, bütün araçlar raylı sistem araçlarına yol verir.</p><p><b>Akılda kalsın:</b> Polis → Işık → Levha → Sağdaki.</p>'],
+isik:['T','Işıklar ve trafik polisi','<p><b>Kırmızı:</b> dur. <b>Kırmızı + sarı:</b> hazırlan, henüz geçme. <b>Yeşil:</b> yol açıksa geç. <b>Yeşilden sonra sarı:</b> güvenle durabiliyorsan dur.</p><p><b>Yanıp sönen kırmızı</b> DUR levhası gibidir: dur, bak, geç. <b>Yanıp sönen sarı</b> YOL VER gibidir: yavaşla, dikkatle geç.</p><p><b>Polis:</b> Kollar yana açıksa polisin önü ve arkası durur, kollarının gösterdiği yönler geçer. Bir kol yukarıdaysa bütün yönler durur, kavşağa girmiş olan çıkar.</p>'],
+hiz:['T','Hız kuralları','<p>Aksine bir işaret yoksa otomobil için: <b>yerleşim yeri içi 50</b>, <b>şehirler arası iki yönlü yol 90</b>, <b>bölünmüş yol 110</b>, <b>otoyol 130 km/s</b> (yap-işlet-devret otoyollarında 140).</p><p>Sınır üst değerdir, hedef değil. Hızı yola, havaya, görüşe ve trafiğe göre düşürürsün. Kavşağa, viraja, tepe üstüne, yaya ve okul geçidine yaklaşırken yavaşlamak zorunludur.</p><p>Hız iki katına çıkınca fren mesafesi yaklaşık <b>dört katına</b> çıkar. Duruş mesafesi = tepki mesafesi + fren mesafesi.</p>'],
+takip:['T','Takip mesafesi','<p>Öndekiyle aranda, o aniden dursa bile çarpmadan durabileceğin boşluk olmalı.</p><p><b>1. yol:</b> Hızın yarısı kadar metre. 90 km/s → en az 45 m.</p><p><b>2. yol:</b> 2 saniye kuralı. Öndeki araç bir direği geçince “88-89” de. Bitirmeden direğe ulaştıysan çok yakınsın.</p><p>Yağmur, kar, sis ve gecede bu mesafe artırılır.</p>'],
+sollama:['T','Öndeki aracı geçme (sollama)','<p>Geçme <b>soldan</b> yapılır. Sıra: ayna → arkada seni geçen var mı → sol sinyal → karşı yön boş mu → geç → geçtiğin aracı iç aynada gör → sağ sinyal → şeridine dön.</p><p><b>Yasak yerler:</b> tepe üstü, görüşün kapalı olduğu viraj, kavşak, hemzemin geçit, yaya ve okul geçidi, tek şeritli iki yönlü köprü ve tünel, devamlı çizgi.</p><p>Geçilen sürücü hızını artırmaz, sağa yanaşıp geçişi kolaylaştırır.</p>'],
+park:['T','Duraklama ve park','<p><b>Durma:</b> ışık, trafik gibi zorunlu bekleme. <b>Duraklama:</b> yolcu/yük için en fazla <b>5 dakika</b>. <b>Park:</b> bundan uzun bırakma.</p><p><b>İkisi de yasak:</b> yaya ve okul geçidinin üstü; kavşak, tünel, köprü ve bağlantı yolları ile bunlara yerleşim içinde <b>5 m</b>, dışında <b>100 m</b> mesafe; viraj ve tepe üstü yakını, sol şerit.</p><p><b>Park yasak:</b> duraklara <b>15 m</b>, yangın musluğuna <b>5 m</b>, garaj ve bina girişi önü, duraklayan aracın yanı (çift sıra).</p><p>Yokuşta: motoru durdur, el frenini çek, inişte geri, çıkışta 1. vitese tak, ön tekerleri kaldırıma güvenli yöne çevir.</p>'],
+donus:['T','Dönüşler ve manevra','<p><b>Sağa dönüş dar</b>, <b>sola dönüş geniş</b> kavisle yapılır. Önce sinyal, sonra uygun şeride gir, hızını azalt, dön.</p><p>Sağa dönerken yandaki yola girişte geçen yayaya; sola dönerken ayrıca karşıdan düz gelene yol verirsin.</p><p>Sinyal, manevradan <b>önce</b> verilir ve manevra <b>bitene kadar</b> sürer. Sinyal sana geçiş hakkı vermez. Otoyolda geri gitmek ve geri dönmek yasaktır; çıkışı kaçırdıysan sonraki çıkışa git.</p>'],
+yaya:['T','Yayalar ve bisikletliler','<p>Işık ve polis yoksa yaya geçidine <b>yaklaşırken yavaşla</b>; geçen ya da geçmek üzere olan yayaya <b>dur ve ilk geçiş hakkını ver</b>.</p><p>Işık sana yeşil yansa bile geçidi henüz bitirmemiş yayayı bekle. Geçit önünde duran aracı geçme: önünde göremediğin bir yaya olabilir.</p><p>Yaya: varsa yaya yolundan, yoksa taşıt yolunun <b>sol kenarından</b>, araçları karşıdan görerek yürür.</p>'],
+serit:['T','Şerit kullanımı ve çizgiler','<p>Normalde <b>en sağ</b> şeritte gidilir. Sol şerit geçmek içindir; işin bitince sağa dönersin.</p><p><b>Kesik çizgi:</b> kurala uyarak geçebilirsin. <b>Devamlı çizgi:</b> üzerinden geçilmez. <b>Yan yana kesik + devamlı:</b> sana yakın olan çizgiye uyarsın.</p><p>Şerit değiştirirken: ayna, sinyal, omuz üstünden kör nokta, sonra geçiş. O şeritteki araç önceliklidir.</p>'],
+far:['T','Işıkların kullanımı','<p><b>Uzun hüzmeli far:</b> yaklaşık 100 m aydınlatır; ışıksız yolda ve yeterince aydınlatılmamış tünelde, karşıdan gelen yokken. <b>Kısa hüzmeli far:</b> yaklaşık 25 m; şehir içi, karşılaşma, birini takip ederken.</p><p>Karşıdan araç gelince ve öndeki aracı yakından izlerken kısaya geçilir, çünkü uzun far göz alır.</p><p><b>Sis farı</b> yalnız sis, kar, sağanak yağmur gibi görüş azaldığında yakılır. Park ışığıyla araç kullanılmaz.</p>'],
+gecis:['T','Geçiş üstünlüğü ve zor karşılaşma','<p><b>Geçiş üstünlüğü:</b> görevdeki ambulans, itfaiye, polis gibi araçların ışıklı ve sesli uyarıyla kullandığı haktır. Duyunca panik yapma: <b>sağa yanaş, yer aç, gerekirse dur</b>. Kavşaktaysan önce boşalt. Peşine takılma.</p><p><b>Dar ve eğimli yolda:</b> <b>inen</b> araç çıkana yol verir, çünkü çıkan araç durursa yeniden kalkması zordur. <b>Dar düz yolda:</b> manevrası kolay olan (otomobil) büyük araca (kamyon, otobüs) kolaylık sağlar.</p>'],
+demir:['T','Demiryolu (hemzemin) geçidi','<p>Tren kolay duramaz; geçiş hakkı her zaman onundur.</p><p><b>Kontrollü geçit:</b> ışık yanıyor ya da bariyer iniyorsa dur, bariyer tam kalkmadan girme. <b>Kontrolsüz geçit:</b> uygun mesafede dur, sağı solu dinle ve bak, tren yoksa geç.</p><p>Geçitte vites değiştirme, duraklama ve öndekini geçme. Karşı taraf doluysa rayların üstünde kalmamak için girme.</p>'],
+kaza:['T','Trafik kazası ve arıza','<p>Kazada: dur, dörtlüleri yak, yolu işaretle, yaralı varsa ilk yardım et ve <b>112</b>’yi ara. Yaralı ya da ölüm varsa araçların yeri, can güvenliği gerekmedikçe değiştirilmez.</p><p>Yalnız maddi hasar varsa taraflar anlaşıp <b>kaza tespit tutanağı</b> düzenleyebilir.</p><p>Bozulan aracın önüne ve arkasına <b>150 m</b>’den görülecek şekilde reflektör konur; dönemeç ve tepe üstünde mesafe en az <b>30 m</b> olur.</p>'],
+belge:['T','Belgeler ve muayene','<p>Yanında bulunması gerekenler: sürücü belgesi, araç tescil belgesi, geçerli <b>zorunlu mali sorumluluk (trafik) sigortası</b>.</p><p><b>B sınıfı:</b> otomobil ve kamyonet; en az 18 yaş; belge 10 yıl geçerli.</p><p><b>Hususi otomobil muayenesi:</b> ilk 3 yaşın sonunda, sonra 2 yılda bir. Trafik sigortası senin <b>karşı tarafa</b> verdiğin zararı, kasko ise kendi aracını kapsar.</p>'],
+guven:['T','Sürücü ve yolcu güvenliği','<p>Kemer ön ve arkada herkes içindir. Hava yastığı kemerin yerine geçmez, onunla birlikte korur. Koltuk başlığı boyun yaralanmasını azaltır.</p><p>150 cm’den kısa ve 36 kg’dan hafif çocuk, kilosuna uygun koruma sistemiyle taşınır. Ön yastık açıkken koltuk arkaya dönük bağlanmaz.</p><p><b>Alkol:</b> hususi otomobilde 0,50 promilin üstü yasaktır. <b>Aday sürücüysen (ilk 2 yıl) sınır 0,20’dir.</b> Zaten az miktar alkol bile tepkiyi yavaşlatır. Uyku bastırınca tek çözüm <b>mola</b>dır. Telefon seyirde elde kullanılmaz.</p>'],
+cevre:['T','Çevre ve trafik','<p>Egzozdaki <b>karbonmonoksit</b> renksiz, kokusuz ve zehirlidir. Kapalı garajda motor çalıştırma.</p><p>Ani gaz ve fren, düşük lastik basıncı, kirli hava filtresi yakıtı ve kirliliği artırır. Uzun beklemede motoru durdur. Atık yağ ve akü toprağa ya da çöpe değil, toplama noktasına verilir.</p><p>Gereksiz korna gürültü kirliliğidir.</p>'],
+isaret:['T','Trafik işaret levhaları','<p>Levhayı <b>şekli ve rengiyle</b> tanı:</p><ul><li><b>Kırmızı çerçeveli üçgen:</b> tehlike uyarısı.</li><li><b>Kırmızı çerçeveli daire:</b> yasak veya sınır.</li><li><b>Mavi daire:</b> mecburiyet, yani yapmak zorundasın.</li><li><b>Mavi kare/dikdörtgen:</b> bilgi.</li><li><b>Sekizgen:</b> yalnızca DUR. <b>Ters üçgen:</b> yalnızca YOL VER.</li><li><b>Kırmızı çerçeveli mavi daire:</b> park veya duraklama yasağı.</li><li><b>Sarı baklava:</b> ana yol, öncelik sende.</li><li><b>Gri çapraz çizgili:</b> yasağın ya da sınırın sonu.</li></ul>'],
+temel:['I','İlk yardımın temelleri','<p>İlk yardım: olay yerinde, <b>ilaçsız</b>, eldeki imkânlarla yapılan geçici müdahaledir. Acil tedavi ise sağlık ekibinin işidir.</p><p>Sıra <b>KBK</b>: <b>K</b>oru (önce olay yerini güvene al), <b>B</b>ildir (112), <b>K</b>urtar (müdahale et).</p><p>112’ye: yer, olayın ne olduğu, yaralı sayısı ve durumu, kim olduğun söylenir; telefonu önce sen kapatmazsın.</p><p>Değerlendirme: bilinç → <b>A</b> hava yolu → <b>B</b> solunum (bak-dinle-hisset, en çok 10 sn) → <b>C</b> dolaşım.</p>'],
+kpr:['I','Temel yaşam desteği','<p>Bilinç ve normal solunum yoksa: 112’yi arat, varsa OED iste, kalp masajına başla.</p><p><b>Yetişkin:</b> göğüs kemiğinin alt yarısına, iki elle, yaklaşık <b>5 cm</b> (6’yı geçme), dakikada <b>100-120</b> bası, <b>30 bası : 2 soluk</b>.</p><p><b>Bebek:</b> iki parmakla, yaklaşık 4 cm; ağız ve burun birlikte kapatılarak soluk verilir. Çocuk ve bebekte önce 5 kurtarıcı soluk verilir.</p><p>Sert zemin şarttır. Kişi canlanana, ekip gelene ya da sen tükenene kadar sürdür.</p>'],
+tikan:['I','Hava yolu tıkanması','<p><b>Kısmi tıkanma:</b> kişi öksürüyor ve konuşabiliyor. Dokunma, <b>öksürmeye teşvik et</b>.</p><p><b>Tam tıkanma:</b> konuşamaz, nefes alamaz, elini boynuna götürür. Öne eğip iki kürek arasına <b>5 kez vur</b>; çıkmazsa <b>5 karın basısı (Heimlich)</b> uygula, dönüşümlü sürdür. Bilinç kapanırsa temel yaşam desteğine geç.</p><p>1 yaş altı bebekte karın basısı yapılmaz: 5 sırt vuruşu + 5 göğüs basısı.</p>'],
+kanama:['I','Kanamalar ve şok','<p><b>Atardamar:</b> açık kırmızı, fışkırır. <b>Toplardamar:</b> koyu, sürekli akar. <b>Kılcal:</b> sızıntı.</p><p>Temiz bezle <b>doğrudan bastır</b>; bez kanlanırsa kaldırma, üstüne ekle; sar. Durmazsa ve uzuv kopması gibi durum varsa <b>turnike</b>: geniş bant, saati yaz, üstünü örtme.</p><p><b>Burun:</b> başı hafif öne eğ, burun kanatlarını 5 dk sık. <b>Batan cisim çıkarılmaz</b>, sabitlenir.</p><p><b>Şok:</b> soğuk nemli cilt, hızlı zayıf nabız. Sırtüstü yatır, ayakları 30 cm kaldır, üstünü ört, bir şey içirme.</p>'],
+kirik:['I','Kırık, çıkık, burkulma','<p>Temel kural: <b>hareket ettirme, bulduğun gibi sabitle (tespit)</b>. Tespit, kırığın altındaki ve üstündeki eklemi de içine alır. Yerine oturtmaya çalışma.</p><p>Açık kırıkta önce yarayı temiz bezle kapat. Parmak ucunun rengini ve ısısını kontrol et.</p><p><b>Burkulma:</b> dinlendir, bandajla, yukarı kaldır, soğuk uygula.</p><p><b>Omurga şüphesi:</b> baş-boyun-gövde aynı eksende tutulur, yangın gibi tehlike yoksa hareket ettirilmez.</p>'],
+yanik:['I','Yanık, donma, sıcak çarpması','<p><b>Yanık:</b> en az 20 dakika çeşme suyu altında tut. Yüzük ve saati çıkar. Su toplamış yeri patlatma, yapışan giysiyi çekme; diş macunu, yoğurt, buz sürme. Temiz bezle ört.</p><p><b>Donma:</b> ovma, yavaşça ısıt, ılık şekerli içecek ver, ıslak giysiyi çıkar.</p><p><b>Sıcak çarpması:</b> serin yere al, giysiyi gevşet, bilinci açıksa su ver.</p><p><b>Elektrik:</b> dokunmadan önce akımı kes.</p>'],
+bilinc:['I','Bilinç bozuklukları','<p><b>Bayılma:</b> kısa süreli kayıp. Sırtüstü yatır, ayakları 30 cm kaldır, giysiyi gevşet.</p><p><b>Bilinç yok, solunum var:</b> <b>koma (yarı yüzükoyun yan)</b> pozisyonu. Dil geriye kaçmaz, kusmuk boğmaz. 112’yi ara.</p><p><b>Sara nöbeti:</b> çevreyi güvene al, başını koru. Tutma, ağzını açma, soğan koklatma.</p><p><b>Kan şekeri düşmesi:</b> bilinç açıksa şekerli içecek ver. <b>Göğüs ağrısı:</b> yarı oturur dinlendir, 112.</p>'],
+zehir:['I','Zehirlenme, ısırma, göz','<p><b>Sindirim:</b> ağzı çalkala; özellikle asit, akü suyu, benzin içildiyse <b>kusturma</b>. Danışma hattı <b>114</b>.</p><p><b>Solunum:</b> kişiyi temiz havaya çıkar. <b>Cilt:</b> bulaşan giysiyi çıkar, bol suyla 15-20 dk yıka.</p><p><b>Yılan:</b> uzvu hareketsiz tut, yarayı kesme ve emme. <b>Arı:</b> iğneyi çıkar, soğuk uygula.</p><p><b>Göze batan cisim:</b> dokunma, iki gözü de kapat, sağlık kuruluşuna götür.</p>'],
+tasima:['I','Yaralı taşıma','<p>Yaralı, tehlike yoksa taşınmaz. Taşırken: yaralıya yakın dur, dizlerini bük, sırtını düz tut, bacak gücüyle kalk.</p><p>Baş-boyun-gövde ekseni korunur. Sedyede önce <b>ayaklar</b> gider; yokuş ve merdiven çıkarken baş önde olur.</p><p><b>Rentek manevrası:</b> yangın, patlama gibi tehlikede yaralıyı omuriliğe zarar vermeden araçtan çıkarma.</p><p>Çok yaralı varsa öncelik ağır ama yaşatılabilecek olanda, yani dolaşım-solunum tehlikesi olanlardadır.</p>'],
+motor:['M','Motorun çalışması','<p>Motor yakıttaki enerjiyi harekete çevirir. Dört zaman: <b>emme, sıkıştırma, ateşleme (iş), egzoz</b>.</p><p><b>Benzinli:</b> yakıt-hava karışımı <b>buji</b> kıvılcımıyla yanar. <b>Dizel:</b> sıkışan sıcak havaya <b>enjektör</b> yakıt püskürtür, buji yoktur; soğukta kızdırma bujisi ısıtır.</p><p><b>Triger kayışı</b> krank ile kam milini eş zamanlı çalıştırır; koparsa ağır hasar olur. <b>Hava filtresi</b> kirliyse çekiş düşer, siyah duman ve yakıt artar. <b>Mavi duman:</b> motor yağ yakıyor.</p>'],
+yag:['M','Yağlama ve soğutma','<p><b>Yağ</b> sürtünmeyi azaltır, soğutur, temizler. Düz zeminde, motor durduktan birkaç dakika sonra çubukla bakılır; seviye <b>min-max arasında</b> olmalı.</p><p>Seyirde <b>yağ lambası</b> yanarsa hemen güvenle dur, motoru kapat.</p><p><b>Soğutma:</b> radyatör, su pompası, termostat, fan. <b>Antifriz</b> donmayı ve pası önler. Hararet yükselirse dur, <b>sıcakken radyatör kapağını açma</b>, soğumasını bekle.</p>'],
+elek:['M','Elektrik sistemi','<p><b>Akü</b> elektriği depolar ve marşı besler. <b>Alternatör (şarj dinamosu)</b> motor çalışırken elektrik üretir ve aküyü doldurur. <b>Marş motoru</b> ilk hareketi verir. <b>Sigorta</b> aşırı akımda atıp devreyi korur; yenisi <b>aynı amperde</b> olmalı.</p><p>Akü sökerken önce <b>eksi (−)</b>, takarken önce artı (+). Takviyede artı artıya, eksi eksiye. Marşa en çok 10-15 sn bas, bekle, tekrar dene.</p><p>Sinyal hızlı yanıp sönüyorsa ampullerden biri patlaktır.</p>'],
+fren:['M','Fren ve süspansiyon','<p>Hidrolik fren, pedal gücünü <b>fren hidroliği</b> ile tekerleğe iletir. Seviye azalıyorsa balata aşınmış ya da kaçak olabilir. Pedal yumuşaksa sistemde hava vardır.</p><p><b>ABS</b> sert frende tekerin kilitlenmesini önler, direksiyon çalışır kalır. <b>ESP</b> savrulmayı azaltır.</p><p>Uzun inişte sürekli frene basma, ısınıp tutmaz: çıktığın viteste in, <b>motor freni</b> yap. <b>Amortisör</b> bozuksa araç yaylanır.</p>'],
+lastik:['M','Lastikler','<p>Yaz için yasal en az diş derinliği <b>1,6 mm</b>. Basınç, lastik <b>soğukken</b> ve üreticinin değerine göre ayarlanır.</p><p><b>Düşük basınç:</b> kenarlar aşınır, yakıt artar. <b>Yüksek basınç:</b> orta aşınır, tutunma azalır.</p><p>Direksiyon titriyorsa <b>balans</b>, araç bir yana çekiyorsa <b>rot ayarı</b> ya da basınç kontrol edilir. Seyirde lastik patlarsa direksiyonu sıkı tut, ani fren yapma. Tekeri değiştirirken bijonları kriko öncesi gevşet, <b>çapraz</b> sık.</p>'],
+aktarma:['M','Güç aktarma','<p>Sıra: <b>motor → kavrama (debriyaj) → vites kutusu → şaft → diferansiyel → aks → tekerlek</b>.</p><p><b>Kavrama</b> motorla vites kutusunu ayırıp birleştirir. Ayağını debriyajda tutmak balatayı aşındırır. Gaza basınca devir artıp hız artmıyorsa debriyaj kaçırıyordur.</p><p><b>Vites kutusu</b> çekişi ayarlar: küçük vites güç, büyük vites hız. <b>Diferansiyel</b> virajda tekerlerin farklı hızda dönmesini sağlar.</p>'],
+gosterge:['M','Gösterge ışıkları','<p>Rengi oku: <b>kırmızı</b> = tehlike, dur. <b>Sarı</b> = arıza/uyarı, en kısa zamanda kontrol. <b>Yeşil/mavi</b> = bir sistem çalışıyor.</p><p>Yağdanlık: yağ basıncı. Akü: şarj yok. Termometre: hararet. Ünlemli daire: el freni ya da fren hidroliği. Motor resmi: motor arızası. <b>Mavi far:</b> uzun hüzmeli açık.</p><p>Kontak açılınca lambaların yanıp motor çalışınca sönmesi normaldir.</p>'],
+adap:['A','Trafik adabı','<p>Kural bilmek yetmez; adap, kimse görmese de doğru davranmaktır.</p><ul><li><b>Empati:</b> kendini karşındakinin yerine koymak.</li><li><b>Sabır ve öfke yönetimi:</b> tacize karşılık verme, uzaklaş, nefes al.</li><li><b>Diğerkâmlık:</b> başkasını da düşünmek.</li><li><b>Hoşgörü:</b> hatayı büyütmemek. <b>Nezaket:</b> teşekkür, özür.</li><li><b>Beden dili:</b> el işareti ve bakış da mesajdır.</li><li><b>Sorumluluk:</b> hatanı kabul etmek.</li></ul><p>Soruda takılırsan: <b>sakin, saygılı ve güvenli</b> olan şık genelde doğrudur.</p>']};
+
+const SORU=String.raw`
+kavsak|Kontrolsüz kavşakta bisiklet ile otomobil karşılaşırsa kim yol verir?|Bisiklet|Otomobil|Soldan gelen|Daha yavaş olan|Motorsuz araç, motorlu araca yol verir. Yine de otomobil sürücüsü bisikletliyi kollamalıdır.
+kavsak|Kavşak içinde hangisini yapmak yasaktır?|Şerit değiştirmek|Işığa uymak|Yayaya yol vermek|Düşük hızla geçmek|Şerit, kavşağa girmeden önce seçilir.
+kavsak|Işık yeşil, ama kavşağın karşı tarafı araçlarla dolu. Sürücü ne yapar?|Kavşağa girmeden bekler|Kavşağın ortasında bekler|Karşı şeritten ilerler|Korna çalarak kavşağa girer|Kavşakta kalırsan diğer yönleri kapatırsın.
+kavsak|Bir kavşakta hem yeşil ışık yanıyor hem de trafik polisi “dur” işareti veriyor. Sürücü neye uyar?|Trafik polisine|Yeşil ışığa|Levhalara|Önündeki araca|Polisin işareti ışık ve levhadan önce gelir.
+kavsak|Kavşağa yaklaşan sürücünün ilk yapması gereken hangisidir?|Hızını azaltmak|Öndeki aracı geçmek|Sürekli korna çalmak|Vitesi boşa almak|Yavaşlamak, bakmak ve gerekirse durmak için zaman kazandırır.
+kavsak|“DUR” levhası bulunan kavşakta yol tamamen boş görünüyorsa sürücü ne yapmalıdır?|Yine de tam durup kontrol ettikten sonra geçmeli|Yavaşlamadan geçmeli|Yalnız korna çalarak geçmeli|Yalnız gece durmalı|DUR levhasında yol boş olsa da tam durulur.
+kavsak|Kontrolsüz kavşakta tramvay ile otomobil karşılaşırsa geçiş hakkı kimindir?|Tramvayın|Otomobilin|Sağdan gelenin|Önce korna çalanın|Raylı sistem araçlarına yol verilir.
+isik|Yeşil ışıktan sonra sarı yanarsa ne yapılır?|Güvenliyse durulur|Hızlanıp geçilir|Geri manevra yapılır|Yalnız sağa dönülür|Sarı, kırmızının habercisidir.
+isik|Aralıklı yanıp sönen kırmızı ışıkta sürücü nasıl davranır?|Durur, yolu kontrol eder, uygunsa geçer|Hızını değiştirmeden geçer|Yeşil yanana kadar bekler|Geri döner|Yanıp sönen kırmızı, DUR levhası ile aynı anlamdadır.
+isik|Kırmızı ile birlikte sarı ışık yandığında sürücü ne yapar?|Harekete hazırlanır ama geçmez|Hemen geçer|Motoru durdurur|Geri manevra yapar|Yeşil yanana kadar geçiş başlamaz.
+isik|Trafik polisi bir kolunu dik olarak yukarı kaldırdığında ne anlaşılır?|Bütün yönlerdeki trafiğin duracağı|Bütün yönlerin geçeceği|Yalnız sağa dönüleceği|Hızlanılması gerektiği|Kol yukarıda: tüm yönler durur, kavşaktakiler çıkar.
+isik|Aralıklı yanıp sönen sarı ışığın anlamı hangisidir?|Yavaşla, dikkatli geç|Dur ve yeşili bekle|Yol trafiğe kapalı, dön|Hızını artırarak geç|Yanıp sönen sarı, YOL VER gibi yorumlanır.
+hiz|Aksine işaret yoksa otomobil için yerleşim yeri içindeki azami hız kaç km/s’tir?|50|70|82|90|Yerleşim yeri içinde genel sınır 50 km/s’tir.
+hiz|Aksine işaret yoksa şehirler arası iki yönlü kara yolunda otomobilin azami hızı kaç km/s’tir?|90|50|110|130|İki yönlü yolda 90, bölünmüş yolda 110 km/s’tir.
+hiz|Kuru yolda hız iki katına çıkarsa fren mesafesi yaklaşık nasıl değişir?|Dört katına çıkar|Aynı kalır|Yarıya iner|İki katına çıkar|Fren mesafesi hızın karesiyle artar.
+hiz|Aşağıdaki yerlerden hangisine yaklaşırken hızı azaltmak zorunludur?|Okul geçidine|Düz ve boş yola|Park yerinin çıkışına|Benzinlik tabelasına|Okul ve yaya geçidi, kavşak, viraj ve tepe üstünde yavaşlanır.
+hiz|Azami hızın 90 km/s olduğu yolda yoğun yağmur varken sürücü nasıl davranmalıdır?|Hızını görüşe ve zemine göre 90’ın altına indirmeli|90 km/s ile gitmeyi sürdürmeli|Bir an önce varmak için hızlanmalı|Dörtlüleri yakıp aynı hızda gitmeli|Hız sınırı en iyi koşullar içindir; ıslak zeminde azaltılır.
+takip|90 km/s hızla giden otomobil önündeki aracı en az kaç metreden izlemelidir?|45|15|25|30|Hızın yarısı kadar metre: 90 / 2 = 45 m.
+takip|“88-89” sayma yöntemi neyi ölçmek için kullanılır?|Takip mesafesini|Motor devrini|Yakıt tüketimini|Lastik basıncını|Bu sayma yaklaşık 2 saniye sürer.
+takip|Hangi durumda takip mesafesi normalden fazla bırakılmalıdır?|Yol ıslak ya da buzluysa|Hava açıksa|Yol düzse|Araç yeniyse|Kaygan zeminde duruş mesafesi uzar.
+takip|Arkadaki araç sizi çok yakından izliyorsa en güvenli davranış hangisidir?|Uygun olunca sağa geçip onun geçmesini sağlamak|Aniden frene basmak|Hızlanarak onunla yarışmak|Şeridi ortalayıp yolu kapatmak|Kolaylık göstererek tehlikeyi uzaklaştırırsın.
+sollama|Aşağıdaki yerlerin hangisinde öndeki aracı geçmek yasaktır?|Tepe üstünde|Görüşü açık düz yolda|Bölünmüş yolun sol şeridinde|Kesik çizgili düz yolda|Tepe üstünde karşıdan gelen görülmez.
+sollama|Geçilmekte olan aracın sürücüsü ne yapmalıdır?|Hızını artırmadan sağda kalmalı|Hızını artırıp arayı açmalı|Sola yanaşıp yolu daraltmalı|Sürekli korna ile uyarmalı|Geçişi kolaylaştırmak onun görevidir.
+sollama|Bir aracı geçtikten sonra sağ şeride ne zaman dönülür?|Geçilen araç iç aynada güvenle görülünce|Geçilen araçla yan yanayken|Geçilen araç korna çalınca|Karşıdan araç gelince aniden|Aynada görmek aradaki boşluğun yeterli olduğunu gösterir.
+sollama|İki yönlü yolda geçmeye başlamadan önce ilk kontrol edilecek şey hangisidir?|Karşı yönün ve arkanın boş olduğu|Radyonun kapalı olduğu|Öndeki aracın markası|Yakıtın dolu olduğu|Karşı yön ve arkadaki araç kontrol edilmeden çıkılmaz.
+sollama|Önünüzdeki araç da bir başka aracı geçmeye başladıysa ne yapmalısınız?|Geçişini bitirmesini beklemelisiniz|Sağdan geçmelisiniz|Onunla birlikte yan yana geçmelisiniz|Selektörle geri dönmesini istemelisiniz|Geçiş yapan araç ikinci kez geçilmez.
+park|Duraklama en fazla kaç dakikadır?|5|10|15|30|5 dakikayı aşan bekleme parktır.
+park|Yerleşim yeri içinde kavşağa kaç metreden daha yakın yere duraklamak yasaktır?|5|1|2|3|Yerleşim yeri içinde 5 m, dışında 100 m içinde duraklanmaz.
+park|Toplu taşıma durağına en az kaç metre mesafe içinde park edilmez?|15|2|3|40|Duraklara 15 m içinde park yasaktır.
+park|İniş eğimli yolda park eden sürücü aracı hangi viteste bırakmalıdır?|Geri viteste|Boşta|4. viteste|5. viteste|İnişte geri, çıkışta birinci vites takılır.
+park|Kırmızı ışıkta beklemek aşağıdakilerden hangisine örnektir?|Durma|Duraklama|Park etme|Terk etme|Trafik zorunluluğuyla beklemek durmadır.
+donus|Sağa dönüş nasıl yapılır?|Sağ şeritten, dar kavisle|Sol şeritten, geniş kavisle|Orta şeritten, geniş kavisle|Karşı şeride taşarak|Sağa dar, sola geniş dönülür.
+donus|Dönüş sinyali ne zaman verilmelidir?|Manevradan önce başlayıp bitene kadar|Yalnız dönüş tamamlanınca|Direksiyon çevrildikten sonra|Yalnız polis varsa|Sinyal niyetini önceden bildirir.
+donus|Otoyolda gideceği çıkışı kaçıran sürücü ne yapmalıdır?|Bir sonraki çıkışa kadar gitmeli|Geri geri gelerek çıkışa dönmeli|Emniyet şeridinden ters gitmeli|Olduğu yerde U dönüşü yapmalı|Otoyolda geri gitmek ve dönmek yasaktır.
+donus|Geri manevra yaparken hangisi doğrudur?|Yavaş gitmek ve gerekirse gözcü kullanmak|Hızlı gidip süreyi kısaltmak|Yalnız iç aynaya bakmak|Yayaların durmasını beklemeden çıkmak|Kör noktalar nedeniyle yavaş ve kontrollü gidilir.
+donus|Yeşil ışıkta sağa dönen sürücü, döneceği yolda karşıya geçen yayaları görürse ne yapar?|Durup yayalara yol verir|Korna çalıp geçer|Yayaların arasından geçer|Işık yeşil olduğu için hızlanır|Dönüşte yan yoldaki yaya önceliklidir.
+yaya|Işıksız yaya geçidinde karşıya geçmek üzere bekleyen yayayı gören sürücü ne yapmalıdır?|Durup yayaya geçiş hakkı vermeli|Selektör yapıp geçmeli|Hızlanıp yayadan önce geçmeli|Şerit değiştirip devam etmeli|Geçmek üzere olan yaya da önceliklidir.
+yaya|Yaya geçidinde duran bir aracın arkasından gelen sürücü nasıl davranmalıdır?|O da durmalı, aracı geçmemeli|Soldan hızla geçmeli|Korna çalarak uyarmalı|Emniyet şeridinden geçmeli|Duran aracın önünde yaya olabilir.
+yaya|Yaya yolu bulunmayan kara yolunda yayalar nereden yürümelidir?|Gidiş yönlerine göre yolun sol kenarından|Yolun ortasından|Gidiş yönlerine göre sağ şeritten|İstedikleri yerden|Soldan yürüyen, karşıdan gelen aracı görür.
+yaya|Bastonuyla karşıya geçmeye çalışan görme engelli bir yaya görüldüğünde ne yapılır?|Durulur ve geçişi tamamlaması beklenir|Uyarmak için uzun korna çalınır|Yanından yavaşça geçilir|El hareketiyle geç denir|Korna yön duygusunu bozabilir; durup beklenir.
+serit|Yan yana biri kesik biri devamlı iki çizgi varsa sürücü hangisine uyar?|Kendisine yakın olana|Uzak olana|Yalnız devamlı olana|İkisine de uymaz|Yakındaki çizgi seni bağlar.
+serit|Çok şeritli yolda sol şeridin asıl kullanım amacı nedir?|Öndeki aracı geçmek|Sürekli seyretmek|Yavaş gitmek|Duraklamak|Geçiş bitince sağa dönülür.
+serit|Şerit değiştirirken aynalarda görünmeyen bölge için ne yapılır?|Omuz üstünden bakılarak kör nokta kontrol edilir|Hiçbir şey, ayna yeterlidir|Yolcuya sorulur|Fren yapılıp beklenir|Kör nokta yalnız ayna ile görülmez.
+serit|Emniyet şeridi hangi durumda kullanılabilir?|Arıza gibi zorunlu hâllerde|Trafik sıkışınca|Acele edilince|Sağdan geçmek için|Bu şerit acil ulaşım ve zorunluluk içindir.
+serit|Yolun ortasındaki devamlı çizgi ne bildirir?|Çizginin öbür tarafına geçilemeyeceğini|Geçmenin serbest olduğunu|Yolun tek yönlü olduğunu|Park yeri olduğunu|Devamlı çizgi geçilmez.
+far|Gece öndeki aracı yakından izleyen sürücü hangi ışığı kullanır?|Kısa hüzmeli far|Uzun hüzmeli far|Yalnız park ışığı|Hiçbiri|Uzun far, öndekinin aynasından gözünü alır.
+far|Uzun hüzmeli farlar yaklaşık kaç metre ileriyi aydınlatır?|100|10|25|400|Uzun 100 m, kısa 25 m.
+far|Sis farları ne zaman yakılmalıdır?|Görüş sis veya karla azalınca|Gece açık havada her zaman|Şehir içinde gündüz sürekli|Park edip araçtan inince|Açık havada diğer sürücüleri rahatsız eder.
+far|Yeterince aydınlatılmamış bir tünele giren sürücü, önünde ve karşısında araç yoksa hangi ışığı yakar?|Uzun hüzmeli farı|Kısa hüzmeli farı|Yalnız iç aydınlatmayı|Dörtlü ikaz ışığını|Karanlık tünelde uzun far yakılır; karşılaşmada veya öndekini izlerken kısaya geçilir.
+gecis|Görevdeki itfaiyenin hemen peşinden gitmek neden yanlıştır?|Ani duruşta çarpma riski olduğu için|Yakıt tüketimini azalttığı için|İtfaiye çok yavaş gittiği için|Farların ayarını bozduğu için|Açılan yoldan yararlanmak için peşine takılınmaz.
+gecis|Hangisi geçiş üstünlüğü olan araçlardandır?|Görevdeki itfaiye|Okul servisi|Ticari taksi|Kargo kamyoneti|Ambulans, itfaiye ve polis gibi araçlar görevdeyken bu hakkı kullanır.
+gecis|Eğimsiz dar yolda otomobil ile kamyon karşılaşırsa geçiş kolaylığını kim sağlar?|Otomobil|Kamyon|Hızlı olan|Farını önce yakan|Manevrası kolay olan yol verir.
+gecis|Geçiş üstünlüğü olan araçlar bu hakkı ne zaman kullanabilir?|Görevde, uyarı vererek|Her zaman, uyarı vermeden|Yalnız gece saatlerinde|Yalnız otoyolda giderken|Işıklı ve sesli uyarı verilir, can güvenliği tehlikeye atılmaz.
+demir|Kontrolsüz demiryolu geçidine gelen sürücü ne yapar?|Durup tren gelmediğinden emin olunca geçer|Hızlanarak geçer|Korna çalıp durmadan geçer|Rayların üzerinde durup bakar|Dur, dinle, bak, geç.
+demir|Bariyerli geçitte bariyer inmeye başladıysa hangisi doğrudur?|Bariyerin önünde durup beklemek|Kapanmadan hızla geçmek|Bariyerin yanından dolaşmak|Bariyeri elle kaldırmak|Tren kısa mesafede duramaz.
+demir|Demiryolu geçidinin karşı tarafında araç kuyruğu varsa ne yapılır?|Geçide girmeden yer açılması beklenir|Ray üzerinde sıra beklenir|Sol taraftan kuyruk geçilir|Geçitte geri gidilir|Rayların üstünde asla beklenmez.
+kaza|Yaralanmalı bir kazada araçlar için hangisi doğrudur?|Can güvenliği gerekmedikçe yerleri değiştirilmez|Hemen yol kenarına çekilir|Taraflar anlaşıp dağılır|Tamirciye götürülür|Yaralanmada inceleme için kaza yeri korunur.
+kaza|Yalnız maddi hasarlı kazada taraflar anlaşırsa ne yapabilir?|Kaza tespit tutanağı düzenleyip imzalayabilir|Plakaları değiştirebilir|Hiçbir kayıt tutmadan sigortadan ödeme alabilir|Mahkeme kararı beklemek zorundadır|Tutanak sigorta işlemi için yeterlidir.
+kaza|Dönemeç veya tepe üstünde arızalanan aracın önüne ve arkasına en az kaç metreye reflektör konur?|30|3|5|10|En az 30 m; ayrıca 150 m’den görülebilmelidir.
+kaza|Kazaya karışan sürücü hangisini yapmamalıdır?|Olay yerinden ayrılmak|Uyarı işareti koymak|Yaralı varsa 112’yi aramak|Bilgilerini karşı tarafa vermek|Kazaya karışan durmak ve yardım etmek zorundadır.
+belge|Zorunlu mali sorumluluk sigortası neyi karşılar?|Sürücünün üçüncü kişilere verdiği zararı|Yalnız kendi aracının hasarını|Trafik cezalarını|Yakıt giderini|Kendi aracını kasko kapsar.
+belge|Hususi otomobilin ilk muayenesi ne zaman yapılır?|İlk 3 yaşın sonunda|Satın alınınca|6 ayda bir|10. yılda|Sonrasında 2 yılda bir yapılır.
+belge|B sınıfı sürücü belgesi ile hangisi kullanılabilir?|Otomobil|Yolcu otobüsü|Çekici (tır)|İş makinesi|B sınıfı otomobil ve kamyonet içindir.
+guven|Emniyet kemeri için hangisi doğrudur?|Ön ve arka koltuktaki herkes takmalıdır|Yalnız şehir dışında takılır|Hava yastığı varsa gerekmez|Yalnız sürücü takar|Hava yastığı kemerle birlikte etkilidir.
+guven|Uzun yolda uykusu gelen sürücü için doğru çözüm hangisidir?|Güvenli bir yerde durup dinlenmek|Müziğin sesini açmak|Camı açıp devam etmek|Hızını artırmak|Uykusuzluğun tek çözümü dinlenmektir.
+guven|Aday sürücü olmayan hususi otomobil sürücüsü için yasal alkol sınırı kaç promildir?|0,50|0,80|1,00|1,50|Hususi otomobilde sınır 0,50’dir. Aday sürücülükte (ilk 2 yıl) 0,20’dir.
+guven|Küçük çocuklar otomobilde nasıl taşınmalıdır?|Boy ve kilosuna uygun koruma sistemiyle|Ön koltukta kucakta|Yetişkinle aynı kemeri paylaşarak|Arka koltukta ayakta|Kucakta çocuk çarpışmada tutulamaz.
+cevre|Kapalı garajda motoru çalışır bırakmak neden tehlikelidir?|Karbonmonoksit zehirlenmesine yol açtığı için|Aküyü doldurduğu için|Lastikleri şişirdiği için|Boyayı soldurduğu için|Gaz renksiz ve kokusuzdur, fark edilmez.
+cevre|Hangisi yakıt tüketimini ve hava kirliliğini azaltır?|Ani hızlanma ve ani frenden kaçınmak|Lastik basıncını düşük tutmak|Beklerken motoru çalıştırmak|Tavana boş bagaj takmak|Sabit ve yumuşak sürüş yakıtı azaltır.
+#
+temel|İlk yardımın özelliği hangisidir?|Olay yerinde ilaçsız ve eldeki imkânlarla yapılması|Yalnız hastanede yapılması|Mutlaka ilaç kullanılması|Yalnız doktorlarca yapılması|İlaçlı ve donanımlı müdahale acil tedavidir.
+temel|Kaza yerinde ilk yapılması gereken hangisidir?|Olay yerinin güvenliğini sağlamak|Yaralıya su vermek|Yaralıyı ayağa kaldırmak|Kalabalığı yaralının yanına toplamak|Koruma, bildirme, kurtarma sırası izlenir.
+temel|112 arandığında hangisi yanlıştır?|Yetkili kapat demeden telefonu kapatmak|Olay yerini net söylemek|Yaralı sayısını bildirmek|Sakin konuşmak|Ek soru olabilir, telefonu önce sen kapatmazsın.
+temel|Bak-dinle-hisset yöntemi neyi kontrol etmek için yapılır?|Solunumu|Kan grubunu|Vücut ısısını|Kırığı|En çok 10 saniye süreyle solunuma bakılır.
+temel|Bilinci kapalı yetişkinde baş geri-çene yukarı pozisyonu neden verilir?|Hava yolunu açmak için|Kanamayı durdurmak için|Ateşi düşürmek için|Kırığı sabitlemek için|Geriye kaçan dil hava yolunu tıkar.
+temel|Bilinç kontrolü nasıl yapılır?|Omza dokunup seslenerek|Yüzüne soğuk su dökerek|Kollarından kuvvetle sarsarak|Yanağına tokat atarak|Hafifçe dokunup “iyi misiniz?” diye sorulur.
+kpr|Yetişkinde kalp masajı ve suni solunum oranı kaçtır?|30 bası, 2 soluk|5 bası, 5 soluk|10 bası, 1 soluk|2 bası, 30 soluk|Oran 30:2’dir.
+kpr|Yetişkinde kalp masajının hızı dakikada kaç bası olmalıdır?|100-120|40-60|60-80|160-180|Dakikada 100-120 bası yapılır.
+kpr|Yetişkinde kalp masajında göğüs yaklaşık kaç cm çöktürülür?|5|1|2|10|Yaklaşık 5 cm, en çok 6 cm.
+kpr|Kalp masajı yapılacak kişi nasıl bir yere yatırılmalıdır?|Sert ve düz bir zemine|Yumuşak yatağa|Koltuğa oturur biçimde|Başı yüksekte bir yere|Yumuşak zeminde bası kalbe iletilmez.
+kpr|Bebeklerde kalp masajı nasıl uygulanır?|İki parmakla|İki elle kenetlenerek|Yumrukla|Dizle bastırarak|Bebekte iki parmakla yaklaşık 4 cm basılır.
+tikan|Boğazına yemek kaçan kişi öksürebiliyor ve konuşabiliyorsa ne yapılır?|Öksürmeye teşvik edilir|Hemen karın basısı yapılır|Su içirilir|Sırtüstü yatırılır|Kısmi tıkanmada öksürük en etkili yoldur.
+tikan|Tam tıkanmada sırta vurma işe yaramazsa hangisi uygulanır?|Karın basısı (Heimlich)|Turnike|Şok pozisyonu|Soğuk kompres|5 sırt vuruşu ve 5 karın basısı dönüşümlü yapılır.
+tikan|Hangisi tam tıkanma belirtisidir?|Hiç ses çıkaramama|Güçlü ve sesli öksürme|Kısık sesle konuşabilme|Arka arkaya hapşırma|Hava geçmediği için ses çıkmaz; kişi elini boynuna götürür.
+kanama|Açık renkli ve kalp atımıyla uyumlu fışkıran kan hangi kanamayı gösterir?|Atardamar|Toplardamar|Kılcal damar|İç kanama|Atardamar kanı oksijenli ve basınçlıdır.
+kanama|Dış kanamada ilk uygulama hangisidir?|Yara üzerine temiz bezle bastırmak|Yaraya kolonya dökmek|Turnike uygulamak|Yaraya tütün basmak|İlk ve en etkili yöntem doğrudan basıdır.
+kanama|Burun kanamasında baş nasıl tutulur?|Hafif öne eğik|Tam arkaya yatık|Sağ omza yatık|Dizlerden aşağıda|Arkaya eğilirse kan boğaza akar.
+kanama|Karnına bıçak saplanmış yaralıda bıçak için ne yapılır?|Çıkarılmadan sabitlenir|Yavaşça çekip çıkarılır|Biraz daha içeri itilir|Sağa sola oynatılıp bırakılır|Cisim çıkarılırsa kanama artar.
+kanama|Şok belirtisi hangisidir?|Soğuk, nemli cilt ve hızlı zayıf nabız|Kırmızı kuru cilt ve yavaş nabız|İştah artışı|Kaslarda güçlenme|Dolaşım yetersiz kaldığı için cilt soğur.
+kanama|Şoktaki yaralıya hangi pozisyon verilir?|Sırtüstü, ayaklar yukarıda|Oturur, ayaklar aşağıda|Yüzüstü, kollar yanda|Ayakta, duvara yaslı|Ayaklar yaklaşık 30 cm kaldırılır, kanın beyne ulaşması kolaylaşır.
+kanama|Turnike uygulamasında hangisi doğrudur?|Uygulama saati görünür şekilde yazılır|İnce tel kullanılır|Üzeri battaniye ile gizlenir|Küçük kesiklerde ilk seçenektir|Saat bilgisi sağlık ekibi için önemlidir.
+kirik|Kolunda kırık şüphesi olan kişiye ne yapılır?|Bulunduğu hâlde tespit edilir|Kol çekilerek düzeltilir|Kol ovulur|Kolunu hareket ettirmesi istenir|Hareket damar ve sinire zarar verebilir.
+kirik|Tespit malzemesinin boyu nasıl olmalıdır?|Kırığın alt ve üst eklemini içine alacak kadar|Yalnız kırık yeri örtecek kadar|Parmak boyu kadar|Ne kadar kısa olursa o kadar iyi|Eklemler oynarsa kırık da oynar.
+kirik|Burkulmada hangisi yapılır?|Bandajlanıp yukarıda tutulur ve soğuk uygulanır|Sıcak uygulanıp yürütülür|Kuvvetle masaj yapılır|Yerine oturtulur|Soğuk ve yükseltme şişliği azaltır.
+kirik|Omurga yaralanmasından şüphelenilen kişi için hangisi doğrudur?|Baş, boyun ve gövde ekseni bozulmadan sabit tutulur|Oturtulup su verilir|Başı yastıkla yükseltilir|Kollarından çekilerek taşınır|Hareket felce yol açabilir.
+yanik|Sıcak suyla yanan ele ilk ne yapılır?|Çeşme suyu altında tutulur|Diş macunu sürülür|Buz bastırılır|Su toplayan yer patlatılır|En az 20 dakika akan su ısıyı uzaklaştırır.
+yanik|Donmuş ayak için hangisi yanlıştır?|Karla ovmak|Islak çorabı çıkarmak|Ilık ortama almak|Ilık şekerli içecek vermek|Ovmak donmuş dokuyu zedeler.
+yanik|Elektrik çarpan kişiye dokunmadan önce ne yapılır?|Elektrik akımı kesilir|Üzerine su dökülür|Elinden tutulup çekilir|Metal çubukla itilir|Akım kesilmeden dokunan da çarpılır.
+bilinc|Bilinci kapalı ama soluyan kişiye hangi pozisyon verilir?|Koma (yan yatış) pozisyonu|Oturur pozisyon|Yüzüstü düz yatış|Ayakta tutma|Dilin ve kusmuğun hava yolunu kapatması önlenir.
+bilinc|Sara nöbeti geçiren kişiye ne yapılır?|Başını çarpması önlenir|Ağzı kaşıkla zorla açılır|Kolları ve bacakları tutulur|Soğan ya da kolonya koklatılır|Nöbet zorla durdurulmaz, çevre güvene alınır.
+bilinc|Bilinci açık, terleyen ve titreyen şeker hastasında kan şekeri düştüğü düşünülüyorsa ne verilir?|Şekerli içecek|Tuzlu ayran|Yalnız sade su|İnsülin iğnesi|Bilinç açıksa ağızdan şeker verilir.
+bilinc|Bayılan kişi için ilk uygulama hangisidir?|Sırtüstü yatırıp ayaklarını yükseltmek|Ayağa kaldırıp yürütmek|Yüzüne tokat atmak|Ağzına su dökmek|Beyne giden kan artırılır.
+zehir|Akü asidi içen kişiye hangisi yapılmamalıdır?|Kusturmak|112’yi aramak|Ağzını çalkalatmak|Yutulan maddeyi öğrenmek|Asit çıkarken yemek borusunu tekrar yakar.
+zehir|Egzoz gazından zehirlenen kişi için ilk yapılacak iş hangisidir?|Temiz havaya çıkarmak|Yoğurt yedirmek|Kusturmak|Battaniyeyle yüzünü örtmek|Önce kaynaktan uzaklaştırılır.
+tasima|Yaralı kaldırılırken ilk yardımcı bel sağlığı için ne yapar?|Dizlerini büküp bacak kaslarıyla kalkar|Dizleri düz, belden eğilir|Tek eliyle kaldırır|Yaralıdan uzak durur|Yük bele değil bacağa verilir.
+tasima|Rentek manevrası ne zaman uygulanır?|Araçta yangın gibi acil tehlike varken yaralıyı çıkarmak için|Burun kanamasını durdurmak için|Boğaza kaçan cismi çıkarmak için|Kalbi çalıştırmak için|Omuriliği koruyarak araçtan hızlı çıkarma yöntemidir.
+#
+motor|Benzinli motorda yakıt-hava karışımını ateşleyen parça hangisidir?|Buji|Radyatör|Enjektör|Marş motoru|Buji kıvılcım çıkarır; dizelde yoktur.
+motor|Dört zamanlı motorda sıralama hangisidir?|Emme, sıkıştırma, ateşleme, egzoz|Egzoz, emme, ateşleme, sıkıştırma|Sıkıştırma, emme, egzoz, ateşleme|Ateşleme, egzoz, sıkıştırma, emme|İçine al, sıkıştır, yak, at.
+motor|Egzozdan mavi duman çıkması neyi gösterir?|Motorun yağ yaktığını|Akünün bittiğini|Lastiğin indiğini|Yakıtın azaldığını|Segman ya da subap aşınmış olabilir.
+motor|Hava filtresi kirlenirse ne olur?|Çekiş düşer, yakıt tüketimi artar|Frenler güçlenir|Akü fazla dolar|Lastikler ısınır|Motor yeterli hava alamaz.
+motor|Triger kayışının görevi nedir?|Krank ile kam milini uyumlu döndürmek|Tekerlekleri frenlemek|Direksiyonu yumuşatmak|Yakıtı süzmek|Zamanında değişmezse kopup motora zarar verir.
+yag|Motor yağı seviyesi nasıl kontrol edilir?|Araç düzdeyken, motor durdurulup biraz beklenince|Motor yüksek devirdeyken|Yokuşta park hâlinde|Seyir hâlinde göstergeden|Yağın kartere inmesi beklenir.
+yag|Seyirde yağ basıncı lambası yanarsa ne yapılır?|Güvenle durulup motor kapatılır|En yakın şehre kadar gidilir|Hız artırılır|Klima açılır|Yağsız motor kısa sürede kilitlenir.
+yag|Antifrizin görevi hangisidir?|Soğutma suyunun donmasını önlemek|Yakıtı temizlemek|Fren gücünü artırmak|Camı silmek|Ayrıca paslanma ve kireci azaltır.
+yag|Hararet yapan araçta hangisi tehlikelidir?|Radyatör kapağını hemen açmak|Aracı güvenle durdurmak|Motorun soğumasını beklemek|Dörtlüleri yakmak|Basınçlı kaynar su fışkırır.
+elek|Motor çalışırken aküyü şarj eden parça hangisidir?|Alternatör|Marş motoru|Distribütör|Karter|Alternatör mekanik enerjiyi elektriğe çevirir.
+elek|Yanan sigortanın yerine nasıl bir sigorta takılır?|Aynı amper değerinde|Daha yüksek amperli|Tel parçası|Herhangi biri|Yüksek amper tesisatı yakabilir.
+elek|Akü sökülürken önce hangi kutup başı çıkarılır?|Eksi (−)|Artı (+)|İkisi birlikte|Fark etmez|Önce eksi sökülürse kısa devre riski azalır.
+elek|Sinyal lambası normalden hızlı yanıp sönüyorsa sebep ne olabilir?|Ampullerden biri yanmıştır|Yağ eksiktir|Lastik inmiştir|Antifriz bitmiştir|Direnç değişince flaşör hızlanır.
+elek|Marşa basınca “tık” sesi gelip motor dönmüyorsa ilk ne kontrol edilir?|Akü ve kutup başları|Hava filtresi|Lastik basıncı|Cam suyu|Zayıf akü ya da gevşek kutup başı sık nedendir.
+fren|ABS’nin sağladığı yarar nedir?|Frende teker kilitlenmesini önler|Motorun yakıt tüketimini azaltır|Soğuk havada motoru ısıtır|Farların yüksekliğini ayarlar|Tekerlek dönmeyi sürdürünce direksiyon çalışır.
+fren|Uzun ve dik inişte hangisi yapılmalıdır?|Uygun küçük viteste motor freni kullanmak|Vitesi boşa almak|Kontağı kapatmak|Sürekli frene basılı tutmak|Aşırı ısınan fren tutmaz olur.
+fren|Fren pedalı yumuşak ve derine gidiyorsa neden ne olabilir?|Sistemde hava olması|Akünün fazla dolması|Yakıtın kaliteli olması|Lastiklerin yeni olması|Hava sıkışır, basınç iletilmez; kaçak da olabilir.
+fren|Amortisörleri bozuk araçta ne görülür?|Kasiste uzun süre yaylanma|Marşa basınca çalışmama|Farların kısa sürede sönmesi|Motor yağının hızla eksilmesi|Amortisör yay salınımını söndürür.
+lastik|Otomobil yaz lastiğinde diş derinliği en az kaç mm olmalıdır?|1,6|0,2|0,5|0,8|1,6 mm’nin altı yasal değildir ve kaygandır.
+lastik|Lastiğin yalnız orta kısmı aşınmışsa neden nedir?|Basıncın fazla olması|Basıncın az olması|Balatanın bitmesi|Yağın eksik olması|Fazla havada yere orta kısım basar.
+lastik|Belirli hızda direksiyon titriyorsa ilk ne kontrol ettirilir?|Tekerlek balansı|Yakıt filtresi|Klima gazı|Buji|Dengesiz tekerlek titreşim yapar.
+lastik|Lastik basıncı ne zaman ölçülmelidir?|Lastikler soğukken|Uzun yoldan hemen sonra|Araç seyirdeyken|Yalnız lastik patlayınca|Isınan lastikte basınç yüksek çıkar.
+aktarma|Motorla vites kutusu arasındaki bağlantıyı kesip birleştiren parça hangisidir?|Kavrama (debriyaj)|Diferansiyel|Alternatör|Amortisör|Vites değiştirirken debriyaja basılır.
+aktarma|Virajda iç ve dış tekerleğin farklı hızda dönmesini sağlayan parça hangisidir?|Diferansiyel|Karter|Termostat|Volan|Dış teker daha uzun yol alır.
+aktarma|Gaza basınca devir artıyor ama araç hızlanmıyorsa sebep ne olabilir?|Debriyajın kaçırması|Akünün dolu olması|Farların açık olması|Cam suyunun bitmesi|Aşınan balata gücü iletemez.
+gosterge|Göstergede kırmızı akü ışığının seyirde yanması ne anlatır?|Şarj sisteminin çalışmadığını|Uzun farın açık olduğunu|Kapının açık olduğunu|Yakıtın bittiğini|Araç kısa süre sonra durabilir.
+gosterge|Göstergedeki mavi far simgesi neyi bildirir?|Uzun hüzmeli farın açık olduğunu|Sis farının bozuk olduğunu|Motorun soğuk olduğunu|El freninin çekili olduğunu|Karşılaşmada kısaya geçmeyi hatırlatır.
+#
+adap|Bir sürücünün kendisini karşıya geçen yaşlının yerine koyması hangi kavramla açıklanır?|Empati|Bencillik|Rekabet|Kayıtsızlık|Empati, başkasının durumunu anlamaktır.
+adap|Size hatalı şekilde yol vermeyen ve el hareketi yapan sürücüye karşı doğru davranış hangisidir?|Karşılık vermeden sakince yola devam etmek|Peşine düşmek|Önünü kesip durdurmak|Aynı hareketi yapmak|Öfkeyi yönetmek kazayı önler.
+adap|Kimsenin olmadığı gece yarısı kırmızı ışıkta bekleyen sürücü hangi davranışı gösterir?|Kuralı içselleştirdiğini|Zaman kaybettiğini|Kararsız olduğunu|Kuralı bilmediğini|Adap, denetim olmadan da doğruyu yapmaktır.
+adap|Birikintinin yanından geçerken yayaya su sıçratmamak için yavaşlamak neyi gösterir?|Başkalarına saygıyı|Araç kullanma korkusunu|Acemiliği|Yarışma isteğini|Küçük özen saygının göstergesidir.
+adap|Hata yapan sürücünün eliyle özür işareti yapmasının etkisi nedir?|Gerginliği azaltır|Trafiği tıkar|Öfkeyi artırır|Hiçbir etkisi yoktur|Özür çatışmayı yumuşatır.
+adap|Yeşil yanar yanmaz öndeki araca korna çalmak hangi eksikliği gösterir?|Sabır|Bilgi fazlalığı|Dikkat|Yardımseverlik|Birkaç saniyelik bekleme sabır ister.
+adap|Aracını engelli rampasının önüne park eden sürücü için hangisi söylenebilir?|Başkasının hakkını ihlal ettiği|Pratik davrandığı|Trafiğe katkı sağladığı|Yerini iyi seçtiği|Rampa kapanırsa tekerlekli sandalye geçemez.
+adap|Daralan yolda araçların sırayla birer birer birleşmesi neye örnektir?|İş birliğine|Kural ihlaline|Bencilliğe|İnatlaşmaya|Fermuar yöntemi akışı hızlandırır.
+adap|Trafikte diğerkâm sürücü nasıl davranır?|Başkalarının ihtiyacını da gözetir|Yalnız kendi yolunu düşünür|Hep en önde olmak ister|Hatasını başkasına yükler|Diğerkâmlık başkasını düşünmektir.
+adap|Çok sinirli ve üzgün olan bir sürücü için en doğru davranış hangisidir?|Sakinleşene kadar araç kullanmamak|Hız yaparak rahatlamak|Yolda telefonla tartışmak|Kısa yoldan gitmek|Duygular dikkat ve kararı bozar.
+adap|Camdan sigara izmariti atmak hangi sonuca yol açabilir?|Yangına ve kazaya|Yolun temizlenmesine|Yakıt tasarrufuna|Trafiğin açılmasına|Arkadaki motosikletliye de zarar verebilir.
+adap|Acemi sürücünün motoru kavşakta stop ettiğinde arkadakiler ne yapmalıdır?|Sabırla beklemeli|Topluca korna çalmalı|Camdan bağırmalı|Tamponuna dayanmalı|Baskı heyecanı ve hatayı artırır.
+adap|Beden dilinin trafikteki yeri için hangisi doğrudur?|El ve yüz hareketleri de mesaj iletir|Trafikte iletişim yalnız kornadır|Hiçbir anlamı yoktur|Yalnız polis kullanabilir|Teşekkür de, tehdit de beden diliyle anlaşılır.
+adap|Hastane önünden geçerken gereksiz korna çalmamak neyin gereğidir?|Çevreye duyarlılığın|Korna arızasının|Dikkatsizliğin|Acele etmenin|Gürültü hastaları rahatsız eder.
+adap|Kazaya karışan sürücünün kendi hatasını kabul etmesi hangi değerle ilgilidir?|Sorumluluk|Öfke|İnat|Kibir|Hatasını üstlenen kişi sorumludur.
+adap|Trafik kurallarına yalnız ceza korkusuyla uyan kişi için hangisi doğrudur?|Denetim yokken kuralı çiğneyebilir|Trafik adabı tamdır|Herkese örnektir|Kuralı içselleştirmiştir|Kalıcı davranış, inanarak uymaktır.
+adap|Park yeri ararken aynı yere sizden önce sinyal vermiş bir araç varsa ne yaparsınız?|Yeri ona bırakıp başka yer ararım|Hızla araya girerim|Korna çalıp yeri sahiplenirim|Yolu kapatıp beklerim|Önce gelenin hakkına saygı gösterilir.
+adap|Motosiklet ve bisiklet sürücülerine karşı doğru tutum hangisidir?|Güvenli mesafe bırakmak|Yol kenarına sıkıştırmak|Aynadan görünce hızlanmak|Kornayla yoldan çıkarmak|Trafiğin eşit parçasıdırlar ve daha korunmasızdırlar.
+`;
+
+// LEVHALAR: [ad, tür, çizim, açıklama]
+const ok=(d,c='#fff',w=9)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="butt" stroke-linejoin="round"/>`;
+const uc=(p,c='#fff')=>`<polygon points="${p}" fill="${c}"/>`;
+const yz=(t,s=34,c='#111',y=62)=>`<text x="50" y="${y}" font-size="${s}" font-weight="800" text-anchor="middle" fill="${c}" font-family="Overpass,Arial,sans-serif">${t}</text>`;
+const egik='<line x1="20" y1="20" x2="80" y2="80" stroke="#d4141c" stroke-width="8"/>';
+const oto=(x,c)=>`<path d="M${x} 58v-9l4-9h12l4 9v9z" fill="${c}"/><rect x="${x+2}" y="57" width="4" height="5" fill="${c}"/><rect x="${x+14}" y="57" width="4" height="5" fill="${c}"/>`;
+const LEVHA=[
+['Dur','dur','','Tam dur, yolu kontrol et, uygunsa geç. Sekizgen olan tek levhadır.'],
+['Yol ver','yv','','Ana yoldaki araçlara yol ver. Ters üçgen olan tek levhadır.'],
+['Girişi olmayan yol','girme','','Bu yönden giremezsin; genelde tek yönlü yolun ters ucundadır.'],
+['Taşıt trafiğine kapalı yol','yasak','','İçi boş kırmızı daire: iki yönden de taşıt giremez.'],
+['Azami hız sınırı','yasak',yz('50',38,'#111',63),'Yazan hızın üstüne çıkılmaz.'],
+['Hız sınırlaması sonu','son',yz('50',36,'#999',62),'Gri ve çizgili levha, sınırın bittiğini söyler.'],
+['Sağa dönülmez','yasak',ok('M40 74V50q0-8 8-8h10','#111')+uc('56,30 74,42 56,54','#111')+egik,'Çizili ok sağa: sağa dönüş yasak.'],
+['Sola dönülmez','yasak',ok('M60 74V50q0-8-8-8H42','#111')+uc('44,30 26,42 44,54','#111')+egik,'Çizili ok sola: sola dönüş yasak.'],
+['Geriye (U) dönülmez','yasak',ok('M62 74V44a12 12 0 0 0-24 0v12','#111')+uc('26,54 50,54 38,70','#111')+egik,'U dönüşü yapmak yasak.'],
+['Öndeki taşıtı geçmek yasak','yasak',oto(28,'#d4141c')+oto(52,'#111'),'Yan yana iki otomobil: sollama yasağı.'],
+['Park etmek yasaktır','park','<line x1="22" y1="22" x2="78" y2="78" stroke="#d4141c" stroke-width="9"/>','Tek çizgi: park yasak, kısa duraklama serbest.'],
+['Duraklamak ve park etmek yasaktır','park','<path d="M22 22L78 78M78 22L22 78" stroke="#d4141c" stroke-width="9"/>','Çarpı: duraklama da park da yasak.'],
+['Yüksekliği belirtilenden fazla olan taşıt giremez','yasak',yz('3,5m',21,'#111',57)+uc('40,22 60,22 50,34','#111')+uc('40,78 60,78 50,66','#111'),'Oklar üstte ve altta: yükseklik sınırı.'],
+['Genişliği belirtilenden fazla olan taşıt giremez','yasak',yz('2m',22,'#111',58)+uc('20,40 20,60 32,50','#111')+uc('80,40 80,60 68,50','#111'),'Oklar iki yanda: genişlik sınırı.'],
+['Karşıdan gelene yol ver','yasak',ok('M62 72V42','#d4141c',8)+uc('51,44 73,44 62,28','#d4141c')+ok('M38 28V58','#111',8)+uc('27,56 49,56 38,72','#111'),'Senin yönün kırmızı ok: karşıdakini bekle.'],
+['İleri mecburi yön','mavi',ok('M50 78V42')+uc('34,44 66,44 50,20'),'Mavi daire mecburiyettir: yalnız ileri.'],
+['Sağa mecburi yön','mavi',ok('M22 50H58')+uc('56,34 56,66 80,50'),'Mavi daire mecburiyettir: yalnız sağa.'],
+['Ada etrafında dönünüz','mavi',[0,120,240].map(a=>`<g transform="rotate(${a} 50 50)">${ok('M50 26A24 24 0 0 0 29 38','#fff',8)}${uc('22,30 38,40 22,50')}</g>`).join(''),'Dönel kavşak: ok yönünde dönülür.'],
+['Mecburi asgari hız','mavi',yz('30',38,'#fff',63),'Mavi dairede sayı: en az bu hızla gidilir.'],
+['Sağa tehlikeli viraj','ucgen',ok('M42 78V62q0-6 6-9l8-5','#111',7)+uc('50,41 66,42 58,56','#111'),'Virajdan önce hızını azalt.'],
+['Tehlikeli eğim (iniş)','ucgen','<path d="M26 58L74 78H26z" fill="#111"/>'+yz('%10',15,'#111',56),'Küçük vitese geç, motor freni kullan.'],
+['Işıklı işaret cihazı','ucgen','<rect x="42" y="38" width="16" height="42" rx="4" fill="#111"/><circle cx="50" cy="46" r="5" fill="#e11"/><circle cx="50" cy="59" r="5" fill="#fb0"/><circle cx="50" cy="72" r="5" fill="#0a5"/>','İleride trafik ışığı var, durmaya hazırlan.'],
+['Dikkat (diğer tehlikeler)','ucgen','<path d="M45 38h10l-3 26h-4z" fill="#111"/><circle cx="50" cy="73" r="5" fill="#111"/>','Özel levhası olmayan bir tehlike var.'],
+['Kontrolsüz kavşak','ucgen',ok('M38 50L62 76M62 50L38 76','#111',7),'Sağdan gelene yol verilecek kavşak.'],
+['Ana yol - tali yol kavşağı','ucgen',ok('M50 80V48','#111',9)+uc('40,50 60,50 50,34','#111')+ok('M34 66H66','#111',4),'Kalın çizgi sensin: ana yoldasın, öncelik sende.'],
+['İki yönlü trafik','ucgen',ok('M41 44V68','#111',6)+uc('33,66 49,66 41,79','#111')+ok('M59 50V78','#111',6)+uc('51,54 67,54 59,42','#111'),'Karşıdan araç gelebilir, sağda kal.'],
+['Her iki yandan daralan yol','ucgen',ok('M38 80V68l6-8V44M62 80V68l-6-8V44','#111',5),'Yol daralıyor: yavaşla, karşıdakine dikkat.'],
+['Kasisli yol','ucgen','<path d="M26 76v-4q4 0 8-6t8 0 8 4 8-4 8 0 8 6v4z" fill="#111"/>','Yolda kabartı ve çukur var, yavaşla.'],
+['Ana yol','ana','','Kavşaklarda geçiş hakkı sende.'],
+['Tek yönlü yol','bilgi',ok('M50 82V40')+uc('32,42 68,42 50,16'),'Kare levha bilgidir: trafik tek yönde akar.'],
+['Çıkmaz yol','bilgi',ok('M50 84V36','#fff',11)+'<rect x="28" y="24" width="44" height="13" fill="#d4141c"/>','Yolun sonu kapalı.'],
+['Park yeri','bilgi',yz('P',66,'#fff',74),'Buraya park edebilirsin.']];
+function levhaSVG(i){const [,t,c]=LEVHA[i];const z={
+dur:'<polygon points="31,4 69,4 96,31 96,69 69,96 31,96 4,69 4,31" fill="#d4141c" stroke="#fff" stroke-width="3"/>'+yz('DUR',30,'#fff',61),
+yv:'<polygon points="4,10 96,10 50,92" fill="#fff" stroke="#d4141c" stroke-width="11" stroke-linejoin="round"/>',
+girme:'<circle cx="50" cy="50" r="47" fill="#d4141c"/><rect x="17" y="41" width="66" height="18" fill="#fff"/>',
+yasak:'<circle cx="50" cy="50" r="42" fill="#fff" stroke="#d4141c" stroke-width="10"/>',
+son:'<circle cx="50" cy="50" r="45" fill="#fff" stroke="#999" stroke-width="3"/>',
+park:'<circle cx="50" cy="50" r="42" fill="#0b57a4" stroke="#d4141c" stroke-width="9"/>',
+mavi:'<circle cx="50" cy="50" r="47" fill="#0b57a4"/>',
+ucgen:'<polygon points="50,8 96,90 4,90" fill="#fff" stroke="#d4141c" stroke-width="9" stroke-linejoin="round"/>',
+ana:'<rect x="19" y="19" width="62" height="62" transform="rotate(45 50 50)" fill="#fff" stroke="#111" stroke-width="2"/><rect x="28" y="28" width="44" height="44" transform="rotate(45 50 50)" fill="#ffc72c"/>',
+bilgi:'<rect x="4" y="4" width="92" height="92" rx="8" fill="#0b57a4"/>'}[t];
+return `<svg viewBox="0 0 100 100" role="img" aria-label="Trafik levhası">${z}${c}${t=='son'?'<path d="M22 70L70 22M30 78L78 30" stroke="#777" stroke-width="4"/>':''}</svg>`}
+
+// VİDEOLAR: yol tipi, araçlar p:[[saniye,x,y],...]
+const M='#1f6fd6',K='#d4141c',G='#8a94a0';
+const VIDEO=[
+['kavsak','Videodaki kontrolsüz kavşakta ilk geçiş hakkı hangi aracındır?','Kırmızı aracın','Mavi aracın','Hızlı olanın','İkisi aynı anda geçer','Kırmızı araç mavinin sağından geliyor. Kontrolsüz kavşakta sağdan gelene yol verilir.',{y:'cross',d:5,a:[{c:M,p:[[0,260,320],[3,260,222]]},{c:K,p:[[0,500,130],[3,312,130]]}]}],
+['kavsak','Dönel kavşakta geçiş hakkı hangi aracındır?','Kavşağın içindeki kırmızı aracın','Kavşağa girmek isteyen mavi aracın','İkisinin de değildir','Önce sinyal verenin','Dönel kavşakta ada etrafında dönen araç önceliklidir.',{y:'round',d:5,a:[{c:M,p:[[0,260,320],[2.5,260,262]]},{c:K,p:Array.from({length:17},(_,i)=>[i*.3,240+68*Math.cos(3.7-i*.17),150+68*Math.sin(3.7-i*.17)])}]}],
+['isik','Mavi araç sürücüsünün hatası nedir?','Kırmızı ışıkta geçmesi','Yavaş gitmesi','Şerit değiştirmesi','Kısa farı yakması','Işık kırmızıya döndükten sonra kavşağa girdi. Kırmızıda durma çizgisinde beklenir.',{y:'cross',d:5.5,isik:[[0,'g'],[1.3,'y'],[2.3,'r']],a:[{c:M,p:[[0,260,330],[2.6,260,235],[4.6,260,-40]]}]}],
+['yaya','Mavi araç sürücüsü hangi kuralı ihlal etti?','Yayaya ilk geçiş hakkını vermedi','Takip mesafesini korumadı','Sinyal vermedi','Asgari hızın altında gitti','Yaya geçidinde geçmek üzere olan yaya için durulmalıydı.',{y:'h2',cizgi:1,zebra:300,d:5.5,a:[{c:M,p:[[0,-40,180],[3,520,180]]},{t:'yaya',p:[[0,322,262],[.8,322,226],[3.1,322,226],[5.5,322,70]]}]}],
+['sollama','Mavi araç sürücüsünün hatası nedir?','Devamlı çizgide öndeki aracı geçmesi','Çok yavaş gitmesi','Geçerken sola sinyal vermesi','Sağ şeritte seyretmesi','Yol ortasındaki devamlı çizgi geçilmez; bu bölümde sollama yasaktır.',{y:'h2',cizgi:1,d:6,a:[{c:G,p:[[0,120,180],[6,400,180]]},{c:M,s:'L',s2:3.6,p:[[0,-20,180],[1.2,60,180],[2.2,140,120],[4,340,120],[5,430,180],[6,540,180]]}]}],
+['takip','Mavi araç sürücüsünün hatası nedir?','Takip mesafesini korumaması','Emniyet şeridine girmesi','Uzun far yakması','Yolun sağından gitmesi','Öndeki araç yavaşlayınca duracak boşluğu kalmadı. En az hızın yarısı kadar metre bırakılır.',{y:'h3',d:5,a:[{c:G,fren:2.6,p:[[0,60,200],[2.6,330,200],[4,390,200]]},{c:M,fren:3,p:[[0,4,200],[2.6,274,200],[3.1,302,200],[4,341,200]]}]}],
+['gecis','Arkadan görevdeki ambulans geliyor. Mavi araç sürücüsü ne yapmalıdır?','Sağa yanaşıp yer açmalı, gerekirse durmalı','Hızlanıp ambulansın önünde gitmeli','Şeridini koruyup fren yapmalı','Sola yanaşmalı','Geçiş üstünlüğü olan araca sağa yanaşarak yol açılır.',{y:'h2',d:5,a:[{c:M,p:[[0,140,180],[5,340,180]]},{t:'amb',p:[[0,-60,180],[4,195,180],[5,262,180]]}]}],
+['donus','Mavi araç sağa dönerken hangi hatayı yaptı?','Geniş kavisle dönüp karşı şeride taştı','Dar kavisle döndü','Dönüşten önce yavaşladı','Sağ şeritten yaklaştı','Sağa dönüş dar kavisle yapılır ve sağ şeride girilir.',{y:'cross',d:5.5,a:[{c:M,s:'R',p:[[0,260,320],[2,260,200],[2.8,262,135],[3.4,300,130],[4.5,400,130],[5.5,500,165]]}]}],
+['kavsak','Mavi araç sola dönecek, kırmızı araç düz gidecek. Kontrolsüz kavşakta kim önce geçer?','Kırmızı araç','Mavi araç','Sinyal verdiği için mavi araç','Fark etmez','Dönüş yapan araç, karşıdan düz gelene yol verir.',{y:'cross',d:5,a:[{c:M,s:'L',p:[[0,260,320],[3,260,222]]},{c:K,p:[[0,220,-20],[3,220,78]]}]}],
+['demir','Mavi araç sürücüsünün hatası nedir?','Bariyer kapalıyken geçide girmesi','Geçitten önce yavaşlaması','Trene yol vermesi','Bariyer önünde durması','Bariyer inikken yanından dolaşmak ölümcül bir hatadır. Bariyer tam kalkınca geçilir.',{y:'ray',d:7,a:[{c:M,p:[[0,-20,180],[1.6,150,180],[2.4,190,140],[3.4,290,140],[4,330,180],[5.2,520,180]]},{t:'tren',p:[[0,240,-560],[4.4,240,-160],[7,240,420]]}]}],
+['serit','Mavi araç sürücüsünün hatası nedir?','Kontrolsüz şerit değiştirmesi','Sağ şeritte seyretmesi','Hızını gereksiz azaltması','Takip mesafesini uzun tutması','Kırmızı araç o şeritte öncelikliydi ve frene basmak zorunda kaldı. Ayna, sinyal, kör nokta, sonra geçiş.',{y:'h3',d:5,a:[{c:K,fren:2.1,p:[[0,-20,150],[2,220,150],[3,262,150],[5,340,150]]},{c:M,p:[[0,60,200],[1.6,220,200],[2.4,300,150],[5,520,150]]}]}],
+['park','Mavi araç sürücüsünün hatası nedir?','Yaya geçidinin üzerinde duraklaması','Dörtlüleri yakması','Sağa yanaşması','Yavaş durması','Yaya geçidinde duraklamak yasaktır; yayanın yolunu ve görüşünü kapatır.',{y:'h2',zebra:300,d:5.5,a:[{c:M,s:'H',p:[[0,-20,185],[2.4,322,192]]},{t:'yaya',p:[[0,385,262],[2.6,365,232],[5.5,365,226]]}]}],
+['gecis','Dar ve eğimli yolda karşılaşan araçlardan hangisi yol vermelidir?','İnen mavi araç','Çıkan gri kamyon','İkisi de geri gitmeli','Önce korna çalmayan','Eğimli dar yolda inen araç, çıkan araca yol verir. Çıkan araç durursa kalkışı zordur.',{y:'dar',d:5,a:[{c:M,p:[[0,-20,150],[3.2,170,150]]},{t:'kamyon',c:G,p:[[0,530,150],[3.4,320,150]]}]}],
+['kavsak','Mavi aracın yolunda “YOL VER” levhası var. Geçiş hakkı kimindir?','Ana yoldaki kırmızı aracın','Mavi aracın','Yavaş olanın','Soldan geldiği için hiçbirinin','Levha varsa sağdaki-soldaki kuralı aranmaz; ana yoldaki geçer.',{y:'cross',yv:1,d:5,a:[{c:M,p:[[0,260,320],[2.8,260,222]]},{c:K,p:[[0,-20,170],[5,540,170]]}]}],
+['yaya','“DUR” işaretini yakıp öğrenci indiren okul taşıtını gören mavi araç hangi hatayı yaptı?','Durmayıp okul taşıtını geçti','Fazla yavaşladı','Sağ şeritten geldi','Kısa farını yaktı','DUR işareti yakan okul taşıtının arkasındaki araçlar durup bekler.',{y:'h2',d:6,a:[{t:'okul',c:'#f0a800',p:[[0,300,185],[.1,301,185]]},{c:M,p:[[0,-30,180],[1.8,150,180],[2.7,230,120],[4,380,120],[4.8,450,180],[5.4,530,180]]},{t:'yaya',p:[[0,300,218],[2,300,222],[6,300,262]]}]}],
+['far','Gece karşıdan araç gelirken mavi araç sürücüsü ne yapmalıdır?','Uzun fardan kısa fara geçmeli','Uzun farı açık tutmalı','Farlarını tamamen söndürmeli','Sis farlarını da yakmalı','Uzun far karşıdaki sürücünün gözünü alır.',{y:'h2',gece:1,d:5,a:[{c:M,far:190,p:[[0,-20,180],[5,230,180]]},{c:K,far:75,p:[[0,520,120],[5,290,120]]}]}],
+['isik','Trafik polisi kollarını iki yana açmış. Hangi araç geçebilir?','Kolların gösterdiği yöndeki kırmızı araç','Kolların göstermediği yöndeki mavi araç','İkisi de geçebilir','İkisi de geçemez','Kollar yana açıkken polisin önü ve arkası kapalı, kol yönleri açıktır.',{y:'cross',polis:1,d:5,a:[{c:M,p:[[0,260,320],[2.4,260,222]]},{c:K,p:[[0,-20,170],[2.4,165,170]]}]}],
+['serit','Mavi araç sürücüsünün hatası nedir?','Sağ boşken sol şeridi sürekli işgal etmesi','Sağ şeridi kullanması','Kırmızı araca yol vermesi','Şerit çizgisine uyması','Sol şerit geçmek içindir. Geçiş yoksa sağa dönülür.',{y:'h3',d:6,a:[{c:M,p:[[0,150,100],[6,330,100]]},{c:K,s:'L',p:[[0,-30,100],[2,140,100],[6,258,100]]}]}],
+['donus','Otoyolda çıkışı kaçıran mavi araç hangi hatayı yaptı?','Geri geri giderek çıkışa döndü','Sağ şeritte seyretti','Hızını azalttı','Sağa sinyal verdi','Otoyolda geri gidilmez; bir sonraki çıkış kullanılır.',{y:'h3',cikis:1,d:6.5,a:[{c:M,s:'H',ters:2.6,p:[[0,-20,200],[2.2,370,200],[2.6,370,200],[5,170,200],[6.5,150,200]]}]}],
+['guven','Park hâlindeki mavi aracın sürücüsü hangi hatayı yaptı?','Arkasını kontrol etmeden kapıyı açtı','Yolun sağına park etti','Bisikletliye yol verdi','Motoru durdurdu','Kapı açmadan önce ayna ve omuz üstünden arka kontrol edilir; bisikletli kaçmak zorunda kaldı.',{y:'h2',d:5,a:[{c:M,kapi:1.7,p:[[0,300,192],[.1,301,192]]},{t:'bis',p:[[0,20,168],[2,235,168],[2.6,285,136],[3.4,350,136],[5,480,168]]}]}]
+];
+
+const $=document.getElementById('m'),HARF='ABCD';
+// ---- soru havuzu ve testler (her soru yalnızca bir testte)
+const Q={},TEST=[];
+const bol=SORU.trim().split('\n#\n').map(b=>b.trim().split('\n').map(s=>s.split('|')));
+const den=[[],[],[]];
+bol.forEach((b,d)=>b.forEach((s,i)=>{const id='TIMA'[d]+i;Q[id]={k:s[0],q:s[1],o:s.slice(2,6),e:s[6]};den[i%3].push(id)}));
+den.forEach((q,i)=>TEST.push({id:'d'+i,g:'den',ad:'Deneme '+(i+1),q}));
+const vt=[[],[]];VIDEO.forEach((v,i)=>{Q['V'+i]={k:v[0],q:v[1],o:v.slice(2,6),e:v[6],v:v[7]};vt[i%2].push('V'+i)});
+vt.forEach((q,i)=>TEST.push({id:'v'+i,g:'vid',ad:'Videolu Test '+(i+1),q}));
+const lt=[[],[]];LEVHA.forEach((l,i)=>{Q['L'+i]={k:'isaret',q:'Bu levhanın anlamı nedir?',l:i,e:l[3]};lt[i%2].push('L'+i)});
+lt.forEach((q,i)=>TEST.push({id:'l'+i,g:'lev',ad:'Levha Testi '+(i+1),q}));
+// ---- kayıt
+let S={best:{},yanlis:[],son:{},ot:null};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('pati-ehliyet')||'{}'))}catch(e){}
+const kaydet=()=>{try{localStorage.setItem('pati-ehliyet',JSON.stringify(S))}catch(e){}};
+const kar=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let O=null,saat=0,vid=0;
+const temiz=()=>{clearInterval(saat);cancelAnimationFrame(vid)};
+const yaz=h=>{temiz();$.innerHTML=h;scrollTo(0,0)};
+const testBul=id=>id=='yanlis'?{id,ad:'Yanlışlarım',q:S.yanlis.filter(x=>Q[x])}:TEST.find(t=>t.id==id);
+const sure=t=>t.g=='den'?45*60:t.q.length*54;
+
+S.best=Object.fromEntries(Object.entries(S.best||{}).map(([k,v])=>[k,Math.min(100,Math.max(0,Math.round(+v)||0))]));S.son=S.son||{};S.yanlis=(Array.isArray(S.yanlis)?S.yanlis:[]).filter(x=>Q[x]);
+if(S.ot&&!(testBul(S.ot.id)&&Array.isArray(S.ot.q)&&S.ot.q.length&&S.ot.q.every(x=>Q[x]&&S.ot.o&&S.ot.o[x])&&S.ot.q.every(x=>Array.isArray(S.ot.o[x])&&S.ot.o[x].length==4&&S.ot.o[x].every(n=>Q[x].l!=null?LEVHA[n]:Number.isInteger(n)&&n>=0&&n<4))&&S.ot.c&&Number.isInteger(S.ot.i)&&S.ot.q[S.ot.i]))S.ot=null;
+addEventListener('popstate',()=>ana());
+const ileri=()=>{try{if(!history.state)history.pushState(1,'')}catch(e){}};
+
+function ana(){O=null;
+ const alt=t=>t.q.length+' soru'+(S.best[t.id]!=null?', en iyi '+S.best[t.id]:'');
+ const sat=(is,sv,ad,ac)=>`<button class="sat" onclick="${is}">${levhaSVG(sv)}<span><b>${ad}</b><span>${ac}</span></span></button>`;
+ const satT=(g,sv,ac)=>TEST.filter(t=>t.g==g).map((t,i)=>sat(`giris('${t.id}')`,sv[i],t.ad,ac+', '+alt(t))).join('');
+ yaz(`<h1>Ehliyet sınavına hazırlan</h1><p class="soft">Yanlış yaptığında konuyu hemen orada öğrenirsin.</p>
+ ${S.ot?`<div class="kart"><b>${testBul(S.ot.id).ad}</b> yarım kaldı, ${S.ot.i+1}. sorudasın.<div class="sira"><button class="btn" onclick="devam()">Devam et</button><button class="btn iki" onclick="S.ot=null;kaydet();ana()">Bırak</button></div></div>`:''}
+ <h2>Deneme sınavları</h2><div class="tests">${TEST.filter(t=>t.g=='den').map((t,i)=>`<button class="tab" aria-label="${t.ad}, ${alt(t)}" onclick="giris('${t.id}')"><b>${i+1}</b><span>${alt(t)}</span></button>`).join('')}</div>
+ <h2>Kısa testler</h2>${satT('vid',[21,24],'Hareketli sahneler')}${satT('lev',[0,1],'Trafik levhaları')}${S.yanlis.length?sat("giris('yanlis')",2,'Yanlışlarım',S.yanlis.length+' soruyu yeniden çöz'):''}
+ <h2>Konulara çalış</h2>${sat('dersler()',22,'Konu anlatımı',Object.keys(KONU).length+' kısa konu')}${sat('levhalar()',28,'Levha kataloğu',LEVHA.length+' levha ve anlamı')}${sat('direksiyon()',17,'Direksiyon sınavı','Adım adım hazırlık')}`)}
+function giris(id){ileri();const t=testBul(id);yaz(`<h1>${t.ad}</h1>${S.ot?`<p><b>Dikkat:</b> yeni teste başlarsan yarım kalan ${testBul(S.ot.id).ad} silinir.</p>`:''}<p>${t.q.length} soru. Her girişinde soruların ve şıkların sırası değişir.</p>
+ <div class="liste"><button onclick="basla('${id}',0)"><b>Öğrenerek çöz</b><br><span class="soft">Cevabı hemen görürsün, yanlışta konu baştan anlatılır. Süre yok.</span></button>
+ <button onclick="basla('${id}',1)"><b>Sınav gibi çöz</b><br><span class="soft">${Math.round(sure(t)/60)} dakika, sonuç en sonda. Geçme notu 70.</span></button></div><div class="sira"><button class="btn iki" onclick="ana()">Geri</button></div>`)}
+function basla(id,sinav){const t=testBul(id);let q,n=0;do q=kar(t.q);while(t.q.length>1&&n++<20&&(q[0]==(S.son[id]||[])[0]||q.join()==(S.son[id]||[]).join()));
+ S.son[id]=q;
+ const o={};q.forEach(x=>{if(Q[x].l!=null){const ay=LEVHA[Q[x].l][1];const d=LEVHA.map((_,i)=>i).filter(i=>i!=Q[x].l);const y=kar(d.filter(i=>LEVHA[i][1]==ay)),z=kar(d.filter(i=>LEVHA[i][1]!=ay));o[x]=kar([Q[x].l,...y.concat(z).slice(0,3)])}else o[x]=kar([0,1,2,3])});
+ O={id,sinav,q,o,c:{},i:0,bas:Date.now(),kal:sure(t)};S.ot=O;kaydet();ciz()}
+function devam(){ileri();O=S.ot;ciz()}
+const metin=(x,n)=>Q[x].l!=null?LEVHA[n][0]:Q[x].o[n],dogru=x=>Q[x].l!=null?Q[x].l:0;
+const ders=k=>`<div class="kart ders"><h3>${KONU[k][1]}</h3>${KONU[k][2]}</div>`;
+const gorsel=x=>Q[x].v?`<canvas id="c" width="960" height="600" role="img" aria-label="Soruya ait trafik animasyonu"></canvas><div class="vk"><button onclick="V.t=0;V.dur=0;etiket()">Baştan oynat</button><button id="bd" onclick="V.dur=!V.dur;etiket()">Duraklat</button><button id="bh" onclick="V.hiz=V.hiz==1?.5:1;etiket()">Yavaşlat</button></div>`:Q[x].l!=null?`<div class="levha">${levhaSVG(Q[x].l)}</div>`:'';
+function ciz(){const x=O.q[O.i],q=Q[x],c=O.c[x],a=!O.sinav&&c!=null,N=O.q.length,sonu=O.i==N-1;
+ yaz(`<div class="ust"><span>${testBul(O.id).ad} · ${DERS[KONU[q.k][0]]}</span><span>${O.i+1}/${N} <span id="s"></span></span></div><div class="bar"><i style="width:${(O.i+1)/N*100}%"></i></div>
+ ${gorsel(x)}<p class="soru">${q.q}</p>${O.o[x].map((n,i)=>`<button class="sik ${a?(n==dogru(x)?'d':n==c?'y':''):n===c?'sec':''}" ${a?'disabled':''} onclick="sec(${n})"><b>${HARF[i]}</b><span>${metin(x,n)}</span></button>`).join('')}
+ <div id="geri" aria-live="polite">${a?(c==dogru(x)?`<div class="son"><p><b>Doğru.</b> ${q.e}</p></div>`:`<div class="son y"><p><b>Yanlış. Doğrusu: ${metin(x,dogru(x))}</b></p><p>${q.e}</p></div><h2>Konuyu baştan öğrenelim</h2>${ders(q.k)}`):''}</div>
+ <div class="sira">${O.i?'<button class="btn iki" onclick="git(-1)">Önceki</button>':''}${!O.sinav&&!a?'':sonu?'<button class="btn" onclick="bitir()">Testi bitir</button>':`<button class="btn" onclick="git(1)">${O.sinav&&c==null?'Boş geç':'Sonraki soru'}</button>`}${O.sinav&&!sonu?'<button class="btn iki" onclick="if(this.dataset.e)bitir();else{this.dataset.e=1;this.textContent=\'Emin misin? Bitir\'}">Sınavı bitir</button>':''}</div>`);
+ if(q.v)oynat(q.v);
+ if(O.sinav){const f=()=>{const e=document.getElementById('s');if(e)e.textContent='· '+(O.kal/60|0)+':'+String(O.kal%60).padStart(2,'0')};f();const z=()=>{O.kal=Math.max(0,sure(testBul(O.id))-Math.floor((Date.now()-O.bas)/1000));f();if(!O.kal)bitir()};saat=setInterval(z,1000);z()}}
+function sec(n){const x=O.q[O.i],y=scrollY;O.c[x]=n;if(!O.sinav)isle(x,n);kaydet();const v={...V};ciz();Object.assign(V,v);etiket();if(!O.sinav){const g=document.getElementById('geri');scrollTo(0,y);g.scrollIntoView({block:'nearest'})}else scrollTo(0,y)}
+function isle(x,n){S.yanlis=S.yanlis.filter(z=>z!=x);if(n!==dogru(x))S.yanlis.push(x)}
+function git(d){O.i+=d;kaydet();ciz()}
+function bitir(){const o=O,t=testBul(o.id),N=o.q.length,ds=o.q.filter(x=>o.c[x]===dogru(x)),p=Math.round(ds.length/N*100);
+ if(o.sinav)o.q.forEach(x=>isle(x,o.c[x]));
+ if(o.id!='yanlis')S.best[o.id]=Math.max(S.best[o.id]||0,p);S.ot=null;kaydet();
+ const y=o.q.filter(x=>o.c[x]!==dogru(x)),dl=Object.keys(DERS).map(d=>{const h=o.q.filter(x=>KONU[Q[x].k][0]==d);return h.length?`<li>${DERS[d]}: ${h.filter(x=>ds.includes(x)).length}/${h.length}</li>`:''}).join('');
+ yaz(`<h1>${t.ad} bitti</h1><div class="kart"><div class="puan">${p}</div><p><b>${p>=70?'Geçtin.':'Kaldın, geçme notu 70.'}</b> ${ds.length} doğru, ${y.length} yanlış veya boş.</p><ul>${dl}</ul></div>
+ <div class="sira">${o.id=='yanlis'&&!S.yanlis.length?`<button class="btn" onclick="giris('d0')">Yanlışın kalmadı, Deneme 1’e geç</button>`:`<button class="btn" onclick="giris('${o.id}')">Tekrar çöz, sorular karışsın</button>`}<button class="btn iki" onclick="ana()">Ana sayfa</button></div>
+ ${y.length?'<h2>Yanlışların ve konu anlatımı</h2><div class="liste">'+y.map(x=>`<details><summary>${Q[x].l!=null?'Levha: '+LEVHA[Q[x].l][0]:Q[x].q}</summary>${Q[x].l!=null?`<div class="levha">${levhaSVG(Q[x].l)}</div>`:''}<p>Senin cevabın: ${o.c[x]==null?'boş':metin(x,o.c[x])}<br><b>Doğrusu: ${metin(x,dogru(x))}</b></p><p>${Q[x].e}</p>${ders(Q[x].k)}</details>`).join('')+'</div>':''}`);O=null}
+const geriB='<div class="sira"><button class="btn iki" onclick="ana()">Ana sayfa</button></div>';
+function dersler(){ileri();yaz('<h1>Konu anlatımı</h1>'+Object.keys(DERS).map(d=>`<h2>${DERS[d]}</h2><div class="liste">${Object.values(KONU).filter(k=>k[0]==d).map(k=>`<details><summary>${k[1]}</summary>${k[2]}</details>`).join('')}</div>`).join('')+geriB)}
+function levhalar(){ileri();yaz('<h1>Levha kataloğu</h1>'+ders('isaret')+'<h2>Levhalar</h2><div class="kl">'+LEVHA.map((l,i)=>`<div class="kart">${levhaSVG(i)}<b>${l[0]}</b><br><span class="soft">${l[3]}</span></div>`).join('')+'</div>'+geriB)}
+function direksiyon(){ileri();const D=[
+['Sınav nasıl işler?','<ul><li>Aday başına en az 40 dakika sürer; onaylı iki güzergâhtan biri kurayla seçilir.</li><li>Geçme notu 100 üzerinden 70’tir.</li><li>Hatalar formda kırmızı, sarı ve mavi diye ayrılır. Kırmızı hata sınavı hemen bitirir.</li><li>Kurallar yenileniyor; güncel değerlendirme formunu kursundan iste.</li></ul>'],
+['1. Araca binmeden','<ul><li>Lastiklere, aracın altına ve çevresine bak.</li><li>Kaputu aç; şunları göster ve görevini söyle: motor yağı çubuğu, soğutma suyu (antifriz) kabı, fren hidroliği, cam suyu, akü.</li><li>Farları, sinyalleri ve stop lambalarını nasıl kontrol edeceğini bil.</li></ul>'],
+['2. Koltuğa oturunca','<ol><li>Kapıyı kapat.</li><li>Koltuğu ayarla: debriyaja tam basınca dizin hafif bükük kalsın.</li><li>Koltuk başlığını ve aynaları ayarla.</li><li>Kemerini tak, yanındakilere hatırlat.</li><li>Vites boşta, el freni çekili, debriyaj basılı: çalıştır.</li></ol>'],
+['3. Kalkış','<ol><li>İç ayna, sol ayna, sol sinyal, omuz üstünden kör nokta.</li><li>1. vites, debriyajı kavrama noktasına getir.</li><li>El frenini indir, hafif gazla kalk.</li></ol>'],
+['4. Yokuşta kalkış','<ol><li>El freni çekiliyken 1. vitese tak.</li><li>Debriyajı yavaşça bırak; aracın önü hafif kalkıp titreyince dur.</li><li>Biraz gaz ver, sonra el frenini indir. Geri kaçırma.</li></ol>'],
+['5. Geri park (koniler arası)','<ol><li>Yanlardan eşit boşluk kalacak şekilde düz dur.</li><li>Çevreyi kontrol et, geri vitese tak.</li><li>Gazsız, yalnız debriyajla çok yavaş gel.</li><li>İki aynadan sırayla bak; araç hangi yana kayıyorsa direksiyonu az az düzelt.</li><li>Acele etme. İlk hamlede giremezsen bir hakkın daha var.</li></ol>'],
+['6. Yolda','<ul><li>Her kavşakta önce levha ve ışığa bak, sonra yanlara.</li><li>Yaya geçidine yaklaşırken ayağını gazdan çek.</li><li>Dönüş ve şerit değişiminde: ayna, sinyal, kör nokta, manevra.</li><li>Hız sınırını ve takip mesafesini koru.</li></ul>'],
+['Sınavı hemen bitirebilen hatalar','<ul><li>Kırmızı ışıkta veya DUR levhasında geçmek</li><li>Yayaya yol vermemek</li><li>Kemer takmamak</li><li>Ters yöne girmek</li><li>Görevlinin direksiyona ya da frene müdahale etmek zorunda kalması</li><li>Kazaya veya tehlikeye yol açmak</li></ul>']];
+yaz('<h1>Direksiyon sınavı</h1><p class="soft">Sırayla oku, sonra gözünü kapatıp adımları kendin say.</p><div class="liste">'+D.map((d,i)=>`<details ${i?'':'open'}><summary>${d[0]}</summary>${d[1]}</details>`).join('')+'</div>'+geriB)}
+
+// ---- animasyon motoru
+const V={t:0,dur:0,hiz:1};
+function etiket(){const d=document.getElementById('bd');if(d){d.textContent=V.dur?'Oynat':'Duraklat';document.getElementById('bh').textContent=V.hiz==1?'Yavaşlat':'Normal hız'}}
+function yer(p,t){if(t<=p[0][0])return p[0].slice(1);for(let i=1;i<p.length;i++)if(t<=p[i][0]){const a=p[i-1],b=p[i],k=(t-a[0])/(b[0]-a[0]);return[a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k]}return p[p.length-1].slice(1)}
+function konum(p,t){let x=0,y=0;for(let i=-3;i<=3;i++){const a=yer(p,t+i*.09);x+=a[0];y+=a[1]}return[x/7,y/7]}
+function yon(p,t){for(let s=t;s>=0;s-=.1){const a=konum(p,s-.12),b=konum(p,s+.12);if(Math.hypot(b[0]-a[0],b[1]-a[1])>.4)return Math.atan2(b[1]-a[1],b[0]-a[0])}const a=p[0],b=p[1];return Math.atan2(b[2]-a[2],b[1]-a[1])}
+function oynat(sc){const g=document.getElementById('c').getContext('2d');Object.assign(V,{t:0,dur:0,hiz:1});let o=0;
+ const f=z=>{const d=o?Math.min(.05,(z-o)/1000):0;o=z;if(!V.dur)V.t+=d*V.hiz;if(V.t>sc.d+1.6)V.t=0;kare(g,sc,Math.min(V.t,sc.d));vid=requestAnimationFrame(f)};vid=requestAnimationFrame(f)}
+function kare(g,sc,t){const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)},
+ L=(x,y,X,Y,d,c='#fff',w=3)=>{g.strokeStyle=c;g.lineWidth=w;g.setLineDash(d||[]);g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke();g.setLineDash([])},
+ C=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()},T=(s,x,y,c='#fff',b=15)=>{g.fillStyle=c;g.font=`800 ${b}px Overpass,sans-serif`;g.textAlign='center';g.fillText(s,x,y)};
+ g.setTransform(2,0,0,2,0,0);R(0,0,480,300,'#7d9a6a');const A='#4a5057',D=[14,12];
+ if(sc.y=='cross'){R(0,110,480,80,A);R(200,0,80,300,A);L(0,150,196,150,D);L(284,150,480,150,D);L(240,0,240,106,D);L(240,194,240,300,D);if(sc.yv||sc.isik||sc.polis)L(242,196,280,196,0,'#fff',5);if(sc.isik||sc.polis){L(200,104,238,104,0,'#fff',5);L(196,152,196,190,0,'#fff',5);L(284,110,284,148,0,'#fff',5)}}
+ if(sc.y=='round'){R(0,110,480,80,A);R(200,0,80,300,A);L(240,0,240,50,D);L(240,254,240,300,D);L(0,150,130,150,D);L(350,150,480,150,D);C(240,150,96,A);C(240,150,42,'#7d9a6a');g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.arc(240,150,42,0,7);g.stroke()}
+ if(sc.y=='h2'||sc.y=='ray'){R(0,212,480,40,'#b9bcb6');R(0,88,480,124,A);L(0,150,480,150,sc.cizgi?0:D)}
+ if(sc.y=='h3'){R(0,72,480,156,A);L(0,125,480,125,D);L(0,175,480,175,D);L(0,76,480,76);L(0,224,480,224)}
+ if(sc.cikis){g.fillStyle=A;g.beginPath();g.moveTo(190,222);g.lineTo(290,222);g.lineTo(420,300);g.lineTo(320,300);g.fill();R(196,22,96,30,'#0b7a43');T('ÇIKIŞ ↘',244,43)}
+ if(sc.y=='dar'){R(0,122,480,56,A);R(20,40,130,34,'#0b57a4');T('İNİŞ →',85,63);R(330,40,130,34,'#0b57a4');T('← ÇIKIŞ',395,63)}
+ if(sc.y=='ray'){R(222,0,36,300,'#8b8073');for(let y=0;y<300;y+=16)R(220,y,40,6,'#5d4a38');L(230,0,230,300,0,'#ccd',3);L(250,0,250,300,0,'#ccd',3)}
+ if(sc.zebra)for(let y=93;y<208;y+=16)R(sc.zebra,y,44,8,'#fff');
+ if(sc.yv){L(300,270,300,232,0,'#999',4);g.beginPath();g.moveTo(286,208);g.lineTo(314,208);g.lineTo(300,234);g.closePath();g.fillStyle='#fff';g.fill();g.strokeStyle='#d4141c';g.lineWidth=5;g.stroke()}
+ if(sc.isik){let s='g';sc.isik.forEach(i=>{if(t>=i[0])s=i[1]});g.fillStyle='#16191c';g.fillRect(292,200,28,76);[['r','#ff2b2b'],['y','#ffc72c'],['g','#25d366']].forEach((i,n)=>C(306,214+n*24,9,i[0]==s?i[1]:'#3a3f44'))}
+ if(sc.polis){C(240,150,17,'#0009');L(212,150,268,150,0,'#1d3f77',9);C(208,150,5,'#fff');C(272,150,5,'#fff');C(240,150,9,'#e9b68e');C(240,148,8,'#16305c');T('POLİS',240,184,'#fff',12)}
+ const arac=a=>{const [x,y]=konum(a.p,t);let r=yon(a.p,a.ters?Math.min(t,a.ters-.5):t);g.save();g.translate(x,y);const tip=a.t||'car';
+  if(tip=='yaya'){const w=Math.sin(t*9)*3;C(-4+w,3,3,'#222');C(4-w,-3,3,'#222');g.fillStyle='#e8622c';g.beginPath();g.ellipse(0,0,9,6,0,0,7);g.fill();C(0,0,5,'#5a3a22');g.restore();return}
+  g.rotate(r);const w={car:46,amb:58,kamyon:84,okul:80,bis:30,tren:300}[tip],h={car:24,amb:26,kamyon:30,okul:30,bis:7,tren:32}[tip];
+  if(a.far){const gr=g.createRadialGradient(w/2,0,4,w/2,0,a.far);gr.addColorStop(0,'#fff6c8dd');gr.addColorStop(1,'#fff6c800');g.fillStyle=gr;g.beginPath();g.moveTo(w/2,-8);g.lineTo(w/2+a.far,-a.far*.28);g.lineTo(w/2+a.far,a.far*.28);g.lineTo(w/2,8);g.fill()}
+  if(tip=='bis'){R(-15,-2,30,4,'#222');R(6,-9,3,18,'#222');g.fillStyle='#e8622c';g.beginPath();g.ellipse(-1,0,8,7,0,0,7);g.fill();C(1,0,5,'#ffc72c');g.restore();return}
+  g.fillStyle='#0004';g.beginPath();g.roundRect(-w/2+2,-h/2+3,w,h,6);g.fill();
+  g.fillStyle=tip=='amb'?'#fff':tip=='tren'?'#444d57':a.c;g.beginPath();g.roundRect(-w/2,-h/2,w,h,tip=='car'?7:4);g.fill();
+  if(tip=='car'){R(5,-9,8,18,'#cfe3f2');R(-17,-8,5,16,'#cfe3f2')}
+  if(tip=='kamyon'){R(-w/2,-h/2,56,h,'#5d6771');R(26,-11,8,22,'#cfe3f2')}
+  if(tip=='okul'){R(28,-12,7,24,'#cfe3f2');R(-w/2-3,-12,5,24,(t*3|0)%2?'#ff2b2b':'#7a0c10');R(-38,-9,29,18,'#d4141c');T('DUR',-23.5,4.5,'#fff',12);T('OKUL',9,4.5,'#111',12)}
+  if(tip=='tren'){R(w/2-26,-11,12,22,'#cfe3f2');R(-w/2,-2,w-40,4,'#ffc72c')}
+  if(tip=='amb'){R(18,-10,7,20,'#cfe3f2');R(-20,-2.5,16,5,'#d4141c');R(-14.5,-8,5,16,'#d4141c');const q=(t*5|0)%2;R(5,-11,6,9,q?'#ff2b2b':'#2b6bff');R(5,2,6,9,q?'#2b6bff':'#ff2b2b')}
+  if(a.fren&&t>=a.fren){R(-w/2-3,-h/2+1,5,7,'#ff2b2b');R(-w/2-3,h/2-8,5,7,'#ff2b2b')}
+  if(a.ters&&t>=a.ters){R(-w/2-3,-h/2+1,5,6,'#fff');R(-w/2-3,h/2-7,5,6,'#fff')}
+  const sg=a.s2&&t>=a.s2?'R':a.s;if(sg&&(t*3|0)%2==0)[-1,1].forEach(k=>{if(sg=='H'||(sg=='L'?-1:1)==k){C(w/2-4,k*(h/2-1),4,'#ffa200');C(-w/2+4,k*(h/2-1),4,'#ffa200')}});
+  if(a.kapi&&t>a.kapi)L(4,-h/2,-8,-h/2-17,0,'#0e4a96',5);
+  g.restore()};
+ if(sc.gece){R(0,0,480,300,'#0a1020c4')}
+ sc.a.forEach(arac);
+ if(sc.y=='ray'){const e=Math.min(1,t/1);[[206,212,152],[274,88,148]].forEach(b=>{L(b[0],b[1],b[0],b[1]+(b[2]-b[1])*e,0,'#fff',7);L(b[0],b[1],b[0],b[1]+(b[2]-b[1])*e,[9,9],'#d4141c',7);C(b[0],b[1],7,(t*3|0)%2?'#ff2b2b':'#7a0c10')})}
+}
+ana();
+</script></body></html>

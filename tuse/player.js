@@ -170,7 +170,7 @@ VIEWS.cal = ({ song, mode = 'bekle', hand = 'sag', ret }) => {
     el, noteOn, lock: true, force: force(),
     enter: () => (finished ? restart() : toggle()), esc: () => { if (playing) toggle(false); },
     blur: () => { if (playing) toggle(false); }, layout: () => { hints(); draw(); },
-    ready() { setup(); ro.observe(canvas); size(); },
+    ciz: size, ready() { setup(); ro.observe(canvas); size(); },
     destroy() { playing = false; cancelAnimationFrame(raf); ro.disconnect(); silence(); },
     get state() { return { t, wrong, points, finished, next: group().map(n => n.m), notes }; }
   };

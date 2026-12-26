@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.web3forms.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Patiders: ücretsiz Türkçe öğrenme uygulamaları</title>
-<meta name="description" content="Matematik, elektronik, İngilizce, piyano ve mors alfabesi. Tarayıcıda çalışan ücretsiz Türkçe uygulamalar.">
+<meta name="description" content="Matematik, elektronik, İngilizce, ehliyet, piyano ve mors alfabesi. Tarayıcıda çalışan ücretsiz Türkçe uygulamalar.">
 <meta property="og:title" content="Patiders">
 <meta property="og:site_name" content="Patiders">
 <meta property="og:description" content="İndirmeden, üye olmadan öğren. Koltukta seni bekleyen bir kedi de var.">
@@ -81,6 +81,15 @@
   </section>
 
   <main>
+    <h2>Öğren</h2>
+    <ul>
+      <li><a href="matematik/index.html" data-soz="Ben patilerimle ona kadar sayarım. Sen devam et."><img src="simgeler/matematik.png" alt=""><span><b>Sıfırdan Zirveye Matematik</b><small>Saymaktan üniversite matematiğine 282 kısa ders</small></span></a></li>
+      <li><a href="kivilcim/index.html" data-soz="Kabloları kemirmek yok, söz!"><img src="simgeler/kivilcim.png" alt=""><span><b>Kıvılcım</b><small>Canlı devrelerle elektrik ve elektronik, 91 ders</small></span></a></li>
+      <li><a href="ingilizce/index.html" data-soz="Miyav İngilizcede “meow” demek."><img src="simgeler/ingilizce.png" alt=""><span><b>İngilizce Yolu</b><small>A1’den B2’ye Türkçe anlatım, mikrofonla konuşma</small></span></a></li>
+      <li><a href="ehliyet/index.html" data-soz="Direksiyona patim yetişmiyor."><img src="simgeler/ehliyet.svg" alt=""><span><b>Ehliyet</b><small>3 deneme sınavı, hareketli sorular ve levhalar</small></span></a></li>
+      <li><a href="tuse/index.html" data-soz="Tuşların üstünde yürümeye bayılırım."><img src="simgeler/tuse.png" alt=""><span><b>Tuşe Piyano</b><small>Q klavyeyle 13 ders ve 20 parça. Telefonda tuş boyunu sen ayarla</small></span></a></li>
+      <li><a href="mors/index.html" data-soz="Pat pat paaat. Bu da patice."><img src="simgeler/mors.png" alt=""><span><b>Mors Ustası</b><small>Dinleyerek ve tuşa basarak mors alfabesi</small></span></a></li>
+    </ul>
     <h2>Düzenli kal</h2>
     <section class="kart" aria-labelledby="hedefBaslik">
       <div class="k-ust"><div><h3 id="hedefBaslik">Bugünün hedefleri</h3><p id="duzenTarih"></p></div><button type="button" class="ince" id="duzenleBtn">Düzenle</button></div>
@@ -94,14 +103,6 @@
     <ul>
       <li><a href="kirilmaz/index.html" data-soz="Benim günlük hedefim: üç uyku."><img src="simgeler/kirilmaz.png" alt=""><span><b>Kırılmaz Disiplin</b><small>Hedeflerinin grafikleri, haftalık plan ve notlar</small></span></a></li>
       <li><a href="unutma/index.html" data-soz="Mama saatimi de yaz, unutma."><img src="simgeler/unutma.png" alt=""><span><b>Unutma</b><small id="unutmaOzet">Garanti, belge, abonelik ve son kullanma tarihleri</small></span></a></li>
-    </ul>
-    <h2>Öğren</h2>
-    <ul>
-      <li><a href="matematik/index.html" data-soz="Ben patilerimle ona kadar sayarım. Sen devam et."><img src="simgeler/matematik.png" alt=""><span><b>Sıfırdan Zirveye Matematik</b><small>Saymaktan üniversite matematiğine 282 kısa ders</small></span></a></li>
-      <li><a href="kivilcim/index.html" data-soz="Kabloları kemirmek yok, söz!"><img src="simgeler/kivilcim.png" alt=""><span><b>Kıvılcım</b><small>Canlı devrelerle elektrik ve elektronik, 91 ders</small></span></a></li>
-      <li><a href="ingilizce/index.html" data-soz="Miyav İngilizcede “meow” demek."><img src="simgeler/ingilizce.png" alt=""><span><b>İngilizce Yolu</b><small>A1’den B2’ye Türkçe anlatım, mikrofonla konuşma</small></span></a></li>
-      <li><a href="tuse/index.html" data-soz="Tuşların üstünde yürümeye bayılırım."><img src="simgeler/tuse.png" alt=""><span><b>Tuşe Piyano</b><small>Q klavyeyle 13 ders ve 20 parça. Bilgisayar için</small></span></a></li>
-      <li><a href="mors/index.html" data-soz="Pat pat paaat. Bu da patice."><img src="simgeler/mors.png" alt=""><span><b>Mors Ustası</b><small>Dinleyerek ve tuşa basarak mors alfabesi</small></span></a></li>
     </ul>
     <section class="yedek" aria-labelledby="yedekBaslik">
       <h2 id="yedekBaslik">İlerlemeni taşı</h2>
@@ -124,7 +125,7 @@
       <input type="radio" name="puan" value="4" id="y4"><label for="y4"><span class="gor">4 yıldız</span></label>
       <input type="radio" name="puan" value="5" id="y5"><label for="y5"><span class="gor">5 yıldız</span></label>
     </fieldset>
-    <label>Ne hakkında?<select name="konu"><option>Sitenin geneli</option><option>Sıfırdan Zirveye Matematik</option><option>Kıvılcım</option><option>İngilizce Yolu</option><option>Tuşe Piyano</option><option>Mors Ustası</option><option>Kırılmaz Disiplin</option><option>Unutma</option></select></label>
+    <label>Ne hakkında?<select name="konu"><option>Sitenin geneli</option><option>Sıfırdan Zirveye Matematik</option><option>Kıvılcım</option><option>İngilizce Yolu</option><option>Tuşe Piyano</option><option>Mors Ustası</option><option>Ehliyet</option><option>Kırılmaz Disiplin</option><option>Unutma</option></select></label>
     <label>Mesajın<textarea name="mesaj" rows="4" maxlength="1000" placeholder="Eksik, bozuk ya da takıldığın bir şey var mı?"></textarea></label>
     <label>E-postan (yanıt istersen)<input type="email" name="eposta" maxlength="120" autocomplete="email"></label>
     <input type="checkbox" name="botcheck" class="tuzak" tabindex="-1" aria-hidden="true" autocomplete="off">
