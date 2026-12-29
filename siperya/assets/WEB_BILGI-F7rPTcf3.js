@@ -5,7 +5,7 @@ var e=`# Gizlilik ve kullanım koşulları
 ## Gizlilik
 
 - Siperya hesap istemez; reklam, çerez, sayaç veya izleme aracı kullanmaz.
-- Ders ilerlemen, notların, raporların, ayarların ve kuralları kabul ettiğin tarih yalnız tarayıcının kendi deposunda tutulur. Siperya bunları bize veya başkasına göndermez.
+- Ders ilerlemen, notların, raporların, ayarların ve kuralları kabul ettiğin tarih yalnız tarayıcının kendi deposunda tutulur. Siperya bunları bize veya başkasına göndermez. patiders.github.io altındaki öteki uygulamalar aynı adresi paylaştığı için bu depoya teknik olarak erişebilir.
 - Silmek için **Ben > Verilerimi sil** düğmesini kullan. Kabul tarihi ve görünüm ayarları kalır; onları da silmek için tarayıcından bu sitenin verilerini temizle.
 - İndirdiğin yedek dosyası şifresizdir ve notlarını içerir. Kiminle paylaştığına dikkat et.
 - Site GitHub Pages üzerinde barındırılır. GitHub, ziyaretçilerin IP adresini güvenlik amacıyla kaydeder; bu kayıtlar GitHub'ın denetimindedir ve GitHub yurt dışında bulunur. Ayrıntı: [GitHub Gizlilik Bildirimi](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).

@@ -2,6 +2,8 @@
 <html lang="tr"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none';">
 <title>Kurgusal site</title></head><body><script>
+// Yalnız sandbox içindeki opak kökende çalışır. Başka bir site bu sayfayı sandbox'sız çerçeveleyip bu kökende betik çalıştıramasın.
+if (self.origin !== 'null') throw new Error('Bu sayfa yalnız yalıtılmış çerçevede çalışır');
 // Kurgusal sitenin gösterildiği opak kökenli çerçeve. HTTP yollarını CSP kapatır.
 // CSP'nin kapatmadığı WebRTC ve onu geri getirebilecek iç çerçeveler, site kodundan önce burada kaldırılır.
 const yok = (n, a) => { try { Object.defineProperty(n, a, { value: undefined, configurable: false, writable: false }); } catch {} };

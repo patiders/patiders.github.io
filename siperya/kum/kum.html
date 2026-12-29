@@ -2,6 +2,8 @@
 <html lang="tr"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; connect-src 'none'">
 <title>Kum havuzu</title></head><body><script>
+// Yalnız sandbox içindeki opak kökende çalışır. Başka bir site bu sayfayı sandbox'sız çerçeveleyip bu kökende kod çalıştıramasın.
+if (self.origin !== 'null') throw new Error('Kum havuzu yalnız yalıtılmış çerçevede çalışır');
 // Opak kökenli köprü: işçinin kaynağını üst sayfadan alır. İşçi bu sayfanın connect-src 'none' politikasını devralır.
 let isci = null, kaynak = null;
 const ac = () => {
