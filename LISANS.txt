@@ -24,10 +24,6 @@ yukarıdaki kısıtlamalar onlara uygulanmaz:
   Bricolage Grotesque, Inter (almanca), Plus Jakarta Sans (ingilizce), Lexend (matematik/vendor),
   Rubik © 2015 The Rubik Project Authors, Chakra Petch © 2018 The Chakra Petch Project Authors (mors/f)
 
-- Siperya (siperya/): React ve sql.js, MIT; Pyodide 314.0.8, MPL 2.0, kaynak kodu:
-  https://github.com/pyodide/pyodide/tree/314.0.8 ; CPython, PSF License.
-  Tam metinleri: Siperya içinde Ben > Belgeler > Lisans metinleri
-
 MIT License (KaTeX, Chart.js)
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software
 and associated documentation files (the "Software"), to deal in the Software without
