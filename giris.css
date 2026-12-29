@@ -135,7 +135,7 @@ dialog select,dialog textarea,dialog form>label input{width:100%;border:1px soli
 .gonder{border:0;border-radius:10px;padding:11px;background:var(--ink);color:var(--ters);font-weight:600}
 .gonder:disabled{opacity:.5;cursor:default}
 #destekDurum{margin:0;font-size:15px}#destekDurum:empty{display:none}
-.kucuk{margin:0;font-size:13px;color:var(--mut)}
+.kucuk{margin:0;font-size:13px;color:var(--mut)}details.kucuk summary{cursor:pointer;padding:6px 0}details.kucuk p{margin:8px 0 0}
 
 dialog{inset:0;margin:auto;border-radius:28px;padding:24px 26px}
 .d-ust h2{font:800 25px/1.15 B,sans-serif;letter-spacing:-.02em}.d-ust button{width:44px;height:44px;text-align:center;margin-right:-8px}

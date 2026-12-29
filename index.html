@@ -167,11 +167,19 @@
     </fieldset>
     <label>Ne hakkında?<select name="konu"><option>Sitenin geneli</option><option>Sıfırdan Zirveye Matematik</option><option>Kıvılcım</option><option>İngilizce Yolu</option><option>Almanca Yolu</option><option>İspanyolca Yolu</option><option>Kitaplık</option><option>Tuşe Piyano</option><option>Mors Ustası</option><option>Bayraklar</option><option>Ehliyet</option><option>Kırılmaz Disiplin</option><option>Unutma</option></select></label>
     <label>Mesajın<textarea name="mesaj" rows="4" maxlength="1000" placeholder="Eksik, bozuk ya da takıldığın bir şey var mı?"></textarea></label>
-    <label>E-postan (yanıt istersen)<input type="email" name="eposta" maxlength="120" autocomplete="email"></label>
+    <p class="kucuk">Adını, okulunu, telefonunu, e-postanı veya şifreni yazma. Bu kutudan yanıt gönderilmez.</p>
     <input type="checkbox" name="botcheck" class="tuzak" tabindex="-1" aria-hidden="true" autocomplete="off">
     <p id="destekDurum" role="status"></p>
     <button type="submit" class="gonder">Gönder</button>
-    <p class="kucuk">Yazdıkların Web3Forms aracılığıyla site sahibine e-posta olarak gider. Şifre gibi özel bilgiler yazma.</p>
+    <details class="kucuk"><summary>Yazdıkların nereye gider? (Aydınlatma metni)</summary>
+      <p><b>Veri sorumlusu:</b> Bu sitenin yayıncısı Patiders.</p>
+      <p><b>Ne alınır:</b> Yıldızın, seçtiğin konu ve mesajın. Form hizmeti ayrıca IP adresini, tarayıcı bilgini, gönderim zamanını ve geldiğin sayfanın adresini kaydedebilir.</p>
+      <p><b>Neden:</b> Hataları düzeltmek, siteyi geliştirmek ve istenmeyen mesajları önlemek için. Bilgiler bu formla elektronik olarak toplanır. Hukuki sebep, KVKK m.5/2-f'deki meşru menfaattir.</p>
+      <p><b>Kime gider:</b> Mesajın, Hindistan'dan yönetilen Web3Forms aracılığıyla yayıncıya e-posta olarak ulaşır. Web3Forms ve kullandığı barındırma, güvenlik ve istenmeyen mesaj önleme hizmetleri yurt dışındadır. <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms gizlilik politikası</a></p>
+      <p><b>Ne kadar kalır:</b> Web3Forms kayıtları, daha erken silinmezse varsayılan olarak 3 yıl saklar.</p>
+      <p><b>Hakların:</b> KVKK m.11'e göre verinin işlenip işlenmediğini öğrenebilir, bilgi, düzeltme veya silme isteyebilir, işlemeye itiraz edebilirsin. Silinmesini istediğin mesajı, gönderdiğin tarih ve saatle bu kutudan bildirebilirsin.</p>
+      <p>18 yaşından küçüksen yazmadan önce veline danış.</p>
+    </details>
   </form>
 </dialog>
 <script src="ayar.js"></script>

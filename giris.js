@@ -161,16 +161,15 @@ yildizlar.forEach((l, i) => { l.addEventListener('pointerenter', e => { if (e.po
 $('.yildiz').addEventListener('pointerleave', () => boya(puan()));
 form.addEventListener('change', () => boya(puan()));
 form.addEventListener('submit', async e => {
-  e.preventDefault(); const v = new FormData(form), mesaj = v.get('mesaj').trim(), eposta = v.get('eposta').trim(), p = puan();
+  e.preventDefault(); const v = new FormData(form), mesaj = v.get('mesaj').trim(), p = puan();
   if (!p && !mesaj) { durum.textContent = 'Yıldız ver ya da bir mesaj yaz.'; return; }
-  if (!form.elements.eposta.checkValidity()) { durum.textContent = 'E-posta adresi eksik görünüyor.'; form.elements.eposta.focus(); return; }
   if (Date.now() - (+depo.al('destek-son') || 0) < 60000) { durum.textContent = 'Az önce gönderdin. Bir dakika sonra yeniden yazabilirsin.'; return; }
   const anahtar = window.AYAR?.mesajAnahtari;
   if (!anahtar) { durum.textContent = 'Mesaj kutusu henüz açılmadı, bu yüzden gönderilemedi.'; return; }
   const b = form.querySelector('.gonder'); b.disabled = true; b.textContent = 'Gönderiliyor…'; durum.textContent = '';
   try {
     const y = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(15000),
-      body: JSON.stringify({ access_key: anahtar, subject: `Site mesajı: ${v.get('konu')}${p ? ` (${p}/5)` : ''}`, puan: p ? `${p}/5` : 'verilmedi', konu: v.get('konu'), mesaj: mesaj || '(mesaj yok)', ...(eposta && { email: eposta }), botcheck: v.has('botcheck') }) });
+      body: JSON.stringify({ access_key: anahtar, subject: `Site mesajı: ${v.get('konu')}${p ? ` (${p}/5)` : ''}`, puan: p ? `${p}/5` : 'verilmedi', konu: v.get('konu'), mesaj: mesaj || '(mesaj yok)', botcheck: v.has('botcheck') }) });
     const j = await y.json().catch(() => ({})); if (!y.ok || !j.success) throw Error();
     depo.koy('destek-son', Date.now()); form.reset(); boya(0); durum.textContent = 'Gönderildi, teşekkürler!'; hal('mutlu', 2500); soyle('Teşekkür ederim!');
   } catch { durum.textContent = 'Gönderilemedi. İnternetini kontrol edip yeniden dene; yazdıkların duruyor.'; }
