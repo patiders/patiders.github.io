@@ -81,7 +81,7 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !duzenle) ciz(); });
 
   /* ---- Tüm ilerlemenin yedeği ---- */
-  const IZINLI = /^(kd-data|unutma-veri|unutma-bildirim|matematik-ilerleme|kivilcim|ingilizce-yolu-[a-z]{2,3}|iy-dil|tuse\.v1|morsUstasi\.v1|yarim|pati-ehliyet|giris-tema|kedi-sevgi)$/, METIN = /^(iy-dil|giris-tema|kedi-sevgi)$/;
+  const IZINLI = /^(kd-data|unutma-veri|unutma-bildirim|matematik-ilerleme|kivilcim|ingilizce-yolu-[a-z]{2,3}|iy-dil|almanca-yolu|tuse\.v1|morsUstasi\.v1|yarim|pati-ehliyet|giris-tema|kedi-sevgi)$/, METIN = /^(iy-dil|giris-tema|kedi-sevgi)$/;
   const fotoDb = () => new Promise((r, x) => { const q = indexedDB.open('unutma', 1); q.onupgradeneeded = () => q.result.createObjectStore('foto'); q.onsuccess = () => r(q.result); q.onerror = () => x(q.error); });
   const fotoIs = async (tur, f) => { const db = await fotoDb(); try { return await new Promise((r, x) => { const t = db.transaction('foto', tur), c = f(t.objectStore('foto')); t.oncomplete = () => r(c); t.onerror = t.onabort = () => x(t.error); }); } finally { db.close(); } };
   const yMesaj = m => { $('#yedekMesaj').textContent = m; };
