@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none';">
+<title>Kurgusal site</title></head><body><script>
+// Kurgusal sitenin gösterildiği opak kökenli çerçeve. HTTP yollarını CSP kapatır.
+// CSP'nin kapatmadığı WebRTC ve onu geri getirebilecek iç çerçeveler, site kodundan önce burada kaldırılır.
+const yok = (n, a) => { try { Object.defineProperty(n, a, { value: undefined, configurable: false, writable: false }); } catch {} };
+for (const a of ['RTCPeerConnection', 'webkitRTCPeerConnection', 'RTCDataChannel', 'RTCIceGatherer', 'RTCIceTransport', 'WebTransport', 'WebSocket', 'WebSocketStream', 'EventSource', 'XMLHttpRequest', 'fetch', 'Worker', 'SharedWorker', 'open']) yok(window, a);
+yok(Element.prototype, 'attachShadow'); yok(Element.prototype, 'setHTMLUnsafe'); yok(ShadowRoot.prototype, 'setHTMLUnsafe'); yok(Document, 'parseHTMLUnsafe');
+{
+  const g = (m) => parent.postMessage({ goster: 1, ...m }, '*');
+  Object.defineProperty(window, 'alert', { value: (m) => g({ tur: 'uyari', metin: String(m) }) });
+  const CERCEVE = 'iframe,frame,frameset,object,embed,portal,fencedframe';
+  const temizle = (n) => { if (n.nodeType !== 1) return; if (n.matches(CERCEVE)) return n.remove(); n.querySelectorAll(CERCEVE).forEach((x) => x.remove()); };
+  const kur = () => {
+    new MutationObserver((l) => l.forEach((k) => k.addedNodes.forEach(temizle))).observe(document, { childList: true, subtree: true });
+    addEventListener('click', (e) => { const a = e.target.closest?.('a[href]'); if (!a) return; e.preventDefault(); g({ tur: 'git', yontem: 'GET', adres: a.getAttribute('href'), alanlar: {} }); }, true);
+    addEventListener('submit', (e) => { e.preventDefault(); const f = e.target, d = {}; new FormData(f).forEach((v, k) => (d[k] = String(v))); g({ tur: 'git', yontem: (f.getAttribute('method') || 'GET').toUpperCase(), adres: f.getAttribute('action') || '', alanlar: d }); }, true);
+  };
+  const gelen = (e) => {
+    if (e.source !== parent) return;
+    removeEventListener('message', gelen);
+    document.open();
+    kur();
+    // Bildirimli gölge kök, gözlemciden saklanan bir ağaç oluşturabilir.
+    document.write(String(e.data.html).replace(/shadowroot/gi, 'data-kapali'));
+    document.close();
+  };
+  addEventListener('message', gelen);
+  g({ tur: 'hazir' });
+}
+</script></body></html>
