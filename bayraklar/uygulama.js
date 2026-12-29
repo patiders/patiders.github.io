@@ -51,7 +51,7 @@
   const kunye = u => `<p class="kunye">Başkent: ${u.bas}<br>${KITA[u.kita][0]}</p>`;
 
   /* ---- Çalışma ---- */
-  function calis(odak) {
+  function calis() {
     const O = S.acik; if (!O) { location.replace('#'); return; }
     const a = B.hazirla(S, O), u = U[a.k], test = O.tur === 'test', T = O.adim.length, bitti = !test && a.c !== undefined; kaydet();
     const sonra = O.adim[O.i + 1]; if (sonra) new Image().src = `b/${sonra.k}.svg`;
@@ -67,14 +67,18 @@
       m.innerHTML = ust + soru + (test ? `<div class="sira"><button class="btn iki" data-is="onceki"${O.i ? '' : ' disabled'}>Önceki</button><button class="btn" data-is="ileri" id="ileri">${O.i === T - 1 ? 'Testi bitir' : a.c ? 'Sonraki' : 'Boş geç'}</button></div>`
         : `<div role="status">${bitti ? `<div class="son${d ? '' : ' y'}"><p><b>${d ? 'Doğru!' : `Bu ${a.t === 'kb' ? `${U[a.c].ad} bayrağı` : `${u.ad}`}.`}</b>${d ? '' : O.adim.slice(O.i + 1).some(x => x.k === a.k) ? ' Birazdan yeniden soracağım.' : ' Sonra yine karşına çıkacak.'}</p><p>${u.ad}: ${u.ipucu}</p>${!d && a.t === 'bk' ? `<p>${U[a.c].ad} bayrağı ise bu: ${res(a.c, '', 'mini')}</p>` : ''}</div>` : ''}</div>${bitti ? '<div class="sira"><button class="btn" data-is="ileri" id="ileri">Devam</button></div>' : ''}`);
     }
-    if (a.t === 'yz') { const g = $('#cvp'); g.oninput = () => { a.c = g.value.trim() ? g.value : undefined; kaydet(); $('#ileri').textContent = O.i === T - 1 ? 'Testi bitir' : a.c ? 'Sonraki' : 'Boş geç'; }; $('#yaz').onsubmit = e => { e.preventDefault(); ileri(); }; g.focus({ preventScroll: true }); }
+    if (a.t === 'yz') { const g = $('#cvp'); g.oninput = () => { a.c = g.value.trim() ? g.value : undefined; kaydet(); dugme(O, a); }; $('#yaz').onsubmit = e => { e.preventDefault(); ileri(); }; g.focus({ preventScroll: true }); }
     else if (bitti) { const b = $('#ileri'); b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest' }); }
-    else if (odak) $(odak)?.focus({ preventScroll: true });
-    else { m.querySelector('h1').focus({ preventScroll: true }); scrollTo(0, 0); }
+    else m.querySelector('h1').focus({ preventScroll: true });
+    /* Yeni soruda sayfa tepeye zıplamaz; en fazla soru çubuğunun hizasına çıkar. */
+    if (!bitti) { const y = m.querySelector('.ust').getBoundingClientRect().top + scrollY - 6; if (scrollY > y) scrollTo(0, y); }
   }
+  /* Testte yalnızca işaret değişir, sayfa yeniden çizilmez. */
+  function testSec(O, a) { m.querySelectorAll('[data-is=sik]').forEach(b => { const s = b.dataset.v === a.c; b.classList.toggle('sec', s); b.setAttribute('aria-pressed', s); }); dugme(O, a); }
+  const dugme = (O, a) => { $('#ileri').textContent = O.i === O.adim.length - 1 ? 'Testi bitir' : a.c ? 'Sonraki' : 'Boş geç'; };
   function sikSec(x) {
     const O = S.acik, a = O?.adim[O.i]; if (!a?.sik?.includes(x)) return;
-    if (O.tur === 'test') { a.c = a.c === x ? undefined : x; kaydet(); calis(`[data-v="${x}"]`); } else if (a.c === undefined) { B.cevapla(S, O, x); calis(); }
+    if (O.tur === 'test') { a.c = a.c === x ? undefined : x; kaydet(); testSec(O, a); } else if (a.c === undefined) { B.cevapla(S, O, x); calis(); }
   }
   function ileri() {
     const O = S.acik; if (!O) return; const a = O.adim[O.i]; if (O.tur !== 'test' && a.t !== 'kart' && a.c === undefined) return;
