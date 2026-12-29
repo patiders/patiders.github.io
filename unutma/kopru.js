@@ -10,10 +10,11 @@
   const fotoYaz = async (ad, b64) => { ad = temiz(ad); await islem('readwrite', s => s.put(b64, ad)); goster(ad, b64); return ad; };
   const oku = () => { let d = null; try { d = JSON.parse(localStorage.getItem(K)); } catch { } const bos = Core().bosVeri(); if (!d || !Array.isArray(d.kayitlar)) d = bos; d.ayarlar = Object.assign(bos.ayarlar, d.ayarlar || {}); return d; };
   // Açık/koyu seçimi: stil dosyasındaki prefers-color-scheme kurallarını açar ya da kapatır
-  const kurallar = [];
+  const kurallar = []; let sonTema = null;
   const tema = t => {
     if (!kurallar.length) for (const s of document.styleSheets) for (const r of s.cssRules) if (r.media && /prefers-color-scheme/.test(r.media.mediaText)) kurallar.push([r, r.media.mediaText]);
-    for (const [r, m] of kurallar) r.media.mediaText = t === 'koyu' ? 'all' : t === 'acik' ? 'not all' : m;
+    const uygula = x => { for (const [r, m] of kurallar) r.media.mediaText = x === 'koyu' ? 'all' : x === 'acik' ? 'not all' : m; };
+    const once = sonTema; sonTema = t; uygula(t); if (once !== null && once !== t) window.TEMA_GECIS?.(() => uygula(once), () => uygula(t));
   };
   const yaz = d => { d.guncelleme = new Date().toISOString(); localStorage.setItem(K, JSON.stringify(d)); tema(d.ayarlar.tema); return true; };
   const bildir = (baslik, govde, id) => { const n = new Notification(baslik, { body: govde, icon: 'img/icon.png' }); n.onclick = () => { window.focus(); if (id) git(id); }; };
