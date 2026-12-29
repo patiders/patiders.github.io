@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 'use strict';
 /* Ekranlar ve menü. Soru akışı session.js'te, görseller visual.js'tedir. */
 var menu; // core.js'teki git() kullanır

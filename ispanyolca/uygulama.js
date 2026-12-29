@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 const $=s=>document.querySelector(s),E=$('#ekran');
 const AC={el:'der',los:'der',la:'die',las:'die'};// isim cinsiyetinin rengi
 const kac=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

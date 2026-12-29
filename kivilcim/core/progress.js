@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 // İlerleme kuralları. Saf fonksiyonlar: verilen durumu değiştirmez, yenisini döndürür.
 // Kullanım: store.update(s => Progress.answer(s, 'ohm#0', true))
 (function (root, make) {

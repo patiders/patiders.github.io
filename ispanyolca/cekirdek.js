@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 // Veri, kayıt, aralıklı tekrar (FSRS-4.5) ve cevap denetimi. Arayüzden bağımsızdır.
 const GUN=864e5;
 const gunNo=(t=Date.now())=>{const d=new Date(t-4*36e5);return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/GUN)};// gün 04.00'te döner

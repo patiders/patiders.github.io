@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 'use strict';
 /* Ders görselleri. gorsel(v) -> HTML ; gorselBasla(kok) -> olayları ve canlandırmayı bağlar.
    Dile özel örnekler DIL.gorsel içindedir; çizimler her dil için ortaktır. */

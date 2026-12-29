@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 /* Sınırsız alıştırma üreticileri. Her biri (z: 1-3 zorluk) => {s: soru, c: cevap, g: gösterim, a: çözüm adımları, h: {yanlışSayı: neden}} */
 (function (g) {
   const M = g.M || require('./mat.js');

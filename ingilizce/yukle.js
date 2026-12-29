@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 // Betik yükleyici: önce seçili dilin dosyaları, onlar yüklenince uygulama betikleri sırayla.
 // Dil dosyası yoksa uygulama betikleri hiç çalıştırılmaz (konsol hatası olmaz); seçim silinip İngilizceyle yeniden açılır.
 (() => {

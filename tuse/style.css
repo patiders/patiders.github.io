@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 :root{--bg:#f6f7f5;--side:#e9ecea;--panel:#fff;--line:#d5dad7;--ink:#1d2220;--mute:#59635e;--acc:#1c6b52;--acc-ink:#fff;--acc-soft:#dcebe4;--left:#a8620b;--left-soft:#f5e6cf;--bad:#b3352f;--felt:#7c2230;--ivory:#fdfcf8;--ivory2:#e7e5de;--ebony:#23272a;--key-ink:#2a2f2c;color-scheme:light}
 :root[data-theme=dark]{--bg:#1b1f1d;--side:#151817;--panel:#242927;--line:#38403c;--ink:#e9edea;--mute:#a0aca6;--acc:#5dbb99;--acc-ink:#0d1f18;--acc-soft:#23423a;--left:#e0a24a;--left-soft:#4a3a20;--bad:#e8776f;--felt:#8e2c3b;--ivory:#efeee8;--ivory2:#d2d0c8;--ebony:#111413;color-scheme:dark}
 *{box-sizing:border-box}

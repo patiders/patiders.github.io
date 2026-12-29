@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 'use strict';
 /* Odak süresi ve kitap günlüğü. Pencereler giriş sayfasındadır, kayıt bu tarayıcıda durur. */
 (() => {

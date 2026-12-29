@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 (() => {
   const K = 'kd-data', yaz = j => { try { localStorage.setItem(K, j); return true; } catch { alert('Kaydedilemedi: tarayıcı depolaması dolu ya da kapalı.'); return false; } };
   window.api = {

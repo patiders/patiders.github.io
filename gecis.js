@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 // Siyah/beyaz değişince eski görünüm yeni görünüme yumuşakça karışır. Bütün sayfalarda ortaktır.
 (() => {
   const kok = document.documentElement, SURE = 450, az = matchMedia('(prefers-reduced-motion: reduce)');

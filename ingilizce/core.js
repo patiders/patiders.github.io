@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 'use strict';
 /* Çekirdek: durum, kayıt, puan, aralıklı tekrar, ses, yönlendirme. Ekran çizmez. */
 const D = window.DATA, LV = D.levels, LES = D.lessons, L = Object.fromEntries(LES.map(l => [l.id, l]));

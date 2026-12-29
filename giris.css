@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 @font-face{font-family:B;src:url(almanca/b.woff2);font-weight:200 800;font-display:swap}
 @font-face{font-family:B;src:url(almanca/be.woff2);font-weight:200 800;font-display:swap;unicode-range:U+100-2AF,U+1E00-1EFF}
 :root{--bg:#fff;--ink:#17131a;--mut:#5f5a63;--yuz:#f4f2f4;--cizgi:#d3ced4;--ters:#fff;color-scheme:light}
@@ -113,7 +114,7 @@ h1{font:800 clamp(34px,4.1vw,50px)/1.02 B,sans-serif;letter-spacing:-.03em;margi
 .yedek p{margin:4px 0 14px;color:var(--mut);font-size:15px;max-width:58ch}.yedek div{display:flex;flex-wrap:wrap;gap:8px}
 #yedekMesaj{margin:12px 0 0;color:var(--ink)}#yedekMesaj:empty{display:none}
 .ince{min-height:44px;padding:6px 18px}
-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;color:var(--mut);font-size:15px}footer .hap{color:var(--ink)}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;color:var(--mut);font-size:15px}footer a{color:inherit}footer .hap{color:var(--ink)}
 
 /* Pencereler */
 dialog{position:fixed;inset:auto 20px 20px auto;margin:0;width:min(390px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--cizgi);border-radius:20px;padding:20px 22px;background:var(--bg);color:var(--ink);box-shadow:0 18px 50px #0004}

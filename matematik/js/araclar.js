@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 /* Hesaplayıcılar ve simülasyon galerisi */
 const T2 = v => M.num2 ? M.num2(v) : M.fmt(v, 6).replace('−', '-').replace(/(\d),(\d)/g, '$1{,}$2').replace(/·10\^(-?\d+)/, '\\cdot 10^{$1}').replace('∞', '\\infty').replace('tanımsız', '\\text{tanımsız}');
 const isr = (b, x = '') => (b < 0 ? '- ' : '+ ') + (x && Math.abs(b) === 1 ? '' : T2(Math.abs(b))) + x; // "+ 3x"

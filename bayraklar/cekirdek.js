@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 'use strict';
 /* Soru sırası, şıklar ve ilerleme. Ekranla işi yoktur.
    Tekrar kuralı: görünen her bayrak numara alır (s) ve sıranın sonuna geçer; yeni soru hep en eski görünenlerden seçilir.

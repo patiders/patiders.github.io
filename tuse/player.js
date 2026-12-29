@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 'use strict';
 // Şarkı çalma ekranı: Bekle / Akış / Dinle
 VIEWS.cal = ({ song, mode = 'bekle', hand = 'sag', ret }) => {

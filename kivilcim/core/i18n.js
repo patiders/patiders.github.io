@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 // Dil sistemi. Metinler app/locales/<dil>/<ad alanı>.json dosyalarından gelir; DOM kullanmaz.
 // load(path) uygulama köküne göre yol alır: 'locales/index.json', 'locales/tr/ui.json'. Dosya yoksa null döner.
 (function (root, make) {

@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 // Ders dosyası ayrıştırıcısı (biçim: docs/MIMARI.md). Metni ham bırakır; kaçış ve **kalın** işini arayüz yapar.
 // Bozuk satır çökertmez; sorunlar `problems` listesinde { line, code } olarak döner (testler bunu boş ister).
 (function (root, make) {

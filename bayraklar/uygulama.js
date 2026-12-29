@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 'use strict';
 (() => {
   const B = BAYRAK, U = B.ADIL, K = 'bayraklar', $ = s => document.querySelector(s), m = $('#m'), dt = $('#detay');

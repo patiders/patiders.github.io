@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 'use strict';
 /* Yarıda bırakılan dersin yeri. Her uygulama kendi adıyla yazar: { uygulama: { dersId: { ...yer, z: zaman } } }. Ders bitince silinir. */
 window.YARIM = (() => {

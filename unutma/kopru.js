@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 (() => {
   const K = 'unutma-veri', G = 'unutma-bildirim', url = new Map(); let git = () => {};
   const temiz = ad => String(ad).replace(/[^a-zA-Z0-9._-]/g, '_');

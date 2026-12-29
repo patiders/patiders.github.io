@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 // Platform katmanı: uygulamanın işletim sistemine dokunduğu tek yer. Sözleşme SOZLESME.md "PLAT" bölümünde.
 // Windows'ta preload.js'teki "api" kullanılır; köprü yoksa (tarayıcı, ileride mobil) yerel karşılıklar devreye girer.
 // Dil argümanı her yerde en sondadır ve isteğe bağlıdır (yoksa o anki dil): save(json, dil), tts(metin, hız, dil).

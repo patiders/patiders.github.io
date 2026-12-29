@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 /* Arayüz temeli: DOM kurucu, metin, biçim, simge, pencere, bildirim. Görünen metin yok, hepsi locales/ altından gelir. */
 (function () {
 'use strict';

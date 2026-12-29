@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 /* Unutma — ortak tarih ve hatırlatma mantığı (hem pencere hem arka plan kullanır) */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();

@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 /* Devre çizimi ve etkileşimi: fare, dokunma ve klavye */
 (function () {
 'use strict';

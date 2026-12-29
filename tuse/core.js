@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 'use strict';
 // Ortak parçalar: kayıt, DOM yardımcıları, piyano, klavye/MIDI girişi, metronom, gezinme
 const $ = s => document.querySelector(s);

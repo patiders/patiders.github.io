@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 /* Etkileşimli çizimler 2: üç faz, filtre, yarı iletken, dijital, sinyal, denetim */
 (function () {
 'use strict';

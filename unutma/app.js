@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 'use strict';
 /* Unutma — arayüz */
 const U = window.UCore;
@@ -13,7 +14,7 @@ const $ = (s, e = document) => e.querySelector(s);
 const $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const para = (n) => (n == null || n === '' || isNaN(n) ? '' : `${Number(n).toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ${S.data.ayarlar.paraBirimi || 'TL'}`);
+const para = (n) => (n == null || n === '' || isNaN(n) ? '' : `${Number(n).toLocaleString('tr-TR', { maximumFractionDigits: 2 })} ${String(S.data.ayarlar.paraBirimi || 'TL').replace(/[<>&"']/g, '')}`);
 const low = (s) => String(s || '').toLocaleLowerCase('tr-TR');
 const kayitlar = () => S.data.kayitlar;
 const bul = (id) => kayitlar().find((k) => k.id === id);

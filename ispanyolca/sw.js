@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 // Ağ varsa hep güncel dosya gelir, ağ yoksa son kopya açılır.
 const D='ispanyolca-1',L=['./index.html','./stil.css','./veri.js','./cekirdek.js','./uygulama.js','../tema.js','../gecis.js','../almanca/b.woff2','../almanca/be.woff2','../almanca/i.woff2','../almanca/ie.woff2','./simge.png','./uygulama.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(D).then(c=>c.addAll(L)).then(()=>self.skipWaiting())));

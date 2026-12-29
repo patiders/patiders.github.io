@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 /* Ortak yardımcılar: DOM, metin biçimleme, çizim yüzeyi, görsel iskeleti */
 const $ = (s, k = document) => k.querySelector(s);
 function el(tag, attr, ...kids) {

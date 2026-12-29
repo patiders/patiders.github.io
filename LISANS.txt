@@ -1,0 +1,41 @@
+© 2026 Patiders · https://patiders.github.io
+Tüm hakları saklıdır.
+
+Bu sitedeki dersler, sorular, testler, metinler, çizimler, tasarım ve kodlar Patiders'e aittir.
+
+Serbest: Siteyi ücretsiz kullanmak, derslerde açıp göstermek, bağlantısını paylaşmak.
+İzin gerekir: Dosyaları ya da içeriği kopyalayıp başka bir yerde yayımlamak, değiştirip
+kendi işin gibi sunmak, satmak ya da başka bir ürüne koymak.
+İzin istemek için sitedeki "Yardım ve puan" bölümünden yazabilirsin.
+
+All rights reserved. You may use the site and share its link. Copying, republishing,
+modifying or selling its files or content requires permission.
+
+------------------------------------------------------------------------------
+Aşağıdaki parçalar Patiders'e ait DEĞİLDİR. Kendi açık lisanslarıyla kullanılır ve
+yukarıdaki kısıtlamalar onlara uygulanmaz:
+
+- Bayrak çizimleri (bayraklar/b, KKTC dışında): flag-icons, MIT. Metni: bayraklar/b/LICENSE.txt
+- KaTeX 0.19.1 (matematik/vendor): MIT, © 2013-2020 Khan Academy and other contributors
+- Chart.js (kirilmaz/vendor, unutma/vendor): MIT, © Chart.js Contributors
+- Vosk ve vosk-browser (ingilizce/res/asr): Apache 2.0. Lucide simgeleri (ingilizce/icons.js): ISC.
+  Tam metinleri ve İngilizce Yolu'nun diğer parçaları: ingilizce/LISANSLAR.txt
+- Yazı tipleri: SIL Open Font License 1.1 (metni: ingilizce/LISANSLAR.txt ve https://openfontlicense.org)
+  Bricolage Grotesque, Inter (almanca), Plus Jakarta Sans (ingilizce), Lexend (matematik/vendor),
+  Rubik © 2015 The Rubik Project Authors, Chakra Petch © 2018 The Chakra Petch Project Authors (mors/f)
+
+MIT License (KaTeX, Chart.js)
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+and associated documentation files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

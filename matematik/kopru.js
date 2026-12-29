@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 (() => {
   const K = 'matematik-ilerleme', nesne = m => { try { const o = JSON.parse(m); return o && typeof o === 'object' ? o : null; } catch { return null; } };
   const yaz = m => { try { localStorage.setItem(K, m); return true; } catch { return 'tarayıcı depolaması dolu ya da kapalı'; } };

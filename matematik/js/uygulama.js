@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 /* Uygulama: durum, kayıt, sayfalar */
 const { seviyeler: SV, uniteler: UN, dersler: DR, terimler: TR } = ICERIK;
 const DM = Object.fromEntries(DR.map((d, i) => [d.id, Object.assign(d, { no: i })])), UM = Object.fromEntries(UN.map(u => [u.id, u]));

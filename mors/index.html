@@ -1,14 +1,14 @@
 <!DOCTYPE html>
+<!-- © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt -->
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8"><meta name="author" content="Patiders"><meta name="copyright" content="© 2026 Patiders">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="../simgeler/mors.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mors Ustası</title>
 <meta name="claude:search" content="Mors alfabesini oyun gibi öğreten bir uygulama. Elde tutulan bir mors cihazına benzeyen ekranda LED'ler ve büyük bir anahtar var; kullanıcı sesleri dinleyip harfi seçiyor ya da anahtara kısa ve uzun basarak harfleri vuruyor. 16 seviye, yıldızlar, XP ve serbest çalışma modu içerir. Morse code trainer, telgraf oyunu.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>@font-face{font-family:Rubik;src:url(f/r.woff2);font-weight:300 900;font-display:swap}@font-face{font-family:Rubik;src:url(f/re.woff2);font-weight:300 900;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-2BA,U+2BD-2C5,U+1E00-1EFF}@font-face{font-family:'Chakra Petch';src:url(f/c.woff2);font-weight:700;font-display:swap}@font-face{font-family:'Chakra Petch';src:url(f/ce.woff2);font-weight:700;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-2BA,U+2BD-2C5,U+1E00-1EFF}</style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef1ea,#0b0f0d);--card:light-dark(#ffffff,#141a17);--ink:light-dark(#141a17,#e9efe9);--mut:light-dark(#56635c,#97a69e);--line:light-dark(#d3dbd1,#28322d);--go:#15a84b;--red:#e5332f;--gold:#e9a514}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -153,7 +153,8 @@ const LV=[['E','T'],['A','N'],['I','M'],['S','O'],['R','K'],['U','D'],['W','G'],
 const SP=[{n:'Yavaş',u:140},{n:'Normal',u:105},{n:'Hızlı',u:80}];
 const KEY='morsUstasi.v1';
 let S={open:1,stars:{},xp:0,best:0,speed:0,snd:1,st:{}};
-try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+// Yalnızca beklenen türdeki kayıt alınır; bozuk ya da kurcalanmış kayıt sayfaya karışamaz.
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}')||{};for(const k in S)if(typeof o[k]===typeof S[k]&&o[k]!==null)S[k]=o[k];else if(k==='snd'&&typeof o[k]==='boolean')S[k]=o[k];S.open=Math.min(LV.length+1,Math.max(1,Math.floor(S.open)||1));if(!SP[S.speed])S.speed=0;const sy=x=>Number.isFinite(x)&&x>=0?Math.floor(x):0,ne=x=>x&&typeof x==='object'&&!Array.isArray(x)?Object.entries(x):[];S.xp=sy(S.xp);S.best=sy(S.best);S.stars=Object.fromEntries(ne(S.stars).map(([k,v])=>[k,Math.min(3,sy(v))]));S.st=Object.fromEntries(ne(S.st).filter(([k])=>C[k]).map(([k,v])=>[k,{o:sy(v?.o),b:sy(v?.b)}]))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const up=s=>s.toLocaleUpperCase('tr').replace(/İ/g,'I');
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};

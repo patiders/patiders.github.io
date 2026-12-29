@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 @font-face{font-family:B;src:url(b.woff2);font-weight:200 800;font-display:swap}@font-face{font-family:B;src:url(be.woff2);font-weight:200 800;font-display:swap;unicode-range:U+100-2AF,U+1E00-1EFF}
 @font-face{font-family:I;src:url(i.woff2);font-weight:100 900;font-display:swap}@font-face{font-family:I;src:url(ie.woff2);font-weight:100 900;font-display:swap;unicode-range:U+100-2AF,U+1E00-1EFF}
 :root{--z:#fff;--k:#f5f5f6;--k2:#e9e9ec;--c:#8a8d96;--y:#111;--y2:#5c5f68;--s:#ffd93b;--si:#15161e;--mor:#6b35b8;--der:#1a5fc4;--die:#c42a36;--das:#13784a;--iyi:#13784a;--iz:#e2f5ea;--kotu:#b9232f;--kz:#fdeaea;color-scheme:light}

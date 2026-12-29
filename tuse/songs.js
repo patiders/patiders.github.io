@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 'use strict';
 // Tümü anonim halk ezgisi ya da telif süresi dolmuş klasik eserlerdir.
 const TW1 = 'c c g g a a g:2 f f e e d d c:2', TW2 = 'g g f f e e d:2';

@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 // Dile göre sayı biçimi ve esnek sayı girişi. DOM kullanmaz.
 (function (root, make) {
   if (typeof module === 'object' && module.exports) module.exports = make(); else root.Fmt = make();

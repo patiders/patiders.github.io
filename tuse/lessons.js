@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 'use strict';
 /* Adım türleri: metin (show: vurgulanacak notalar, staff: porte), play: sırayla çalınacak notalar,
    song: şarkı ekranında çalınacak parça. wide: geniş düzen gerekir. */

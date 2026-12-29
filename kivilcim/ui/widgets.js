@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 /* Etkileşimli çizimler 1: altyapı ve temel konular. Her biri tek bir fikri gösterir. */
 (function () {
 'use strict';

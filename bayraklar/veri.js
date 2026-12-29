@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 'use strict';
 /* Her satır: kod|ülke|başkent|kıta|zorluk (1 kolay, 3 zor)|nasıl tanırsın|yazarken kabul edilen diğer adlar (virgülle)
    Kıtalar: A Avrupa, S Asya, F Afrika, K Kuzey ve Orta Amerika, G Güney Amerika, O Okyanusya. Bayrak dosyası: b/kod.svg */

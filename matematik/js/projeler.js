@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 /* Uygulamalı projeler. q: soru (c: cevap, h: [yanlış, neden], e: açıklama) */
 const S_ = (s, c, e, ...h) => ({ s, c: [String(c)], e, h });
 const PROJELER = [

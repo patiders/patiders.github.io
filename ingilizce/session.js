@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 'use strict';
 /* Oturumlar: soru akışı, ders oynatıcı, sınav, seviye testi, tekrar. Dışarıya yalnız `oturum` ve EKRAN.* açılır. */
 const oturum = (() => {

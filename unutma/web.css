@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 /* Yalnız masaüstünde anlamlı ayarlar */
 .sw:has(#sAcilis),.sw:has(#sTepsi),#sKlasor,.card.lara,#lbF{display:none!important}
 @media (max-width:760px){

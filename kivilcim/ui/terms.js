@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 /* Sözlük terimlerini metinde bulma. Saf işlevler: DOM yok, dile özgü her şey dil dosyasından gelir (ui.term). */
 (function (root) {
 'use strict';

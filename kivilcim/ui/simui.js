@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 /* Devre bileşenleri: ayar paneli, parça düğmeleri, ders içi canlı devre, parça küçük resmi */
 (function () {
 'use strict';

@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 'use strict';
 /* Ortak okuma sayfası: İngilizce, Almanca ve İspanyolca kursları buraya bağlanır. Adres: boş (dil seçimi), #en, #de, #es, #en/umbrella/0 (bölüm), #en/umbrella/son */
 const KITAP = {};

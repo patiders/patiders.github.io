@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 // İngilizceye özel her şey burada. Yeni bir dil eklemek = content/<dil>/, dil/<dil>.js ve bu dosyanın karşılığı.
 window.DIL = {
   kod: 'en', ad: 'İngilizce', ek: { i: 'İngilizceyi', de: 'İngilizcede', ye: 'İngilizceye', den: 'İngilizceden', ce: 'İngilizce', si: 'İngilizcesi', nin: 'İngilizcenin' }, bcp: 'en',

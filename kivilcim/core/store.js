@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 // Kullanıcı durumu: şema, doğrulama, sürüm geçişi, kayıt. DOM kullanmaz; saklama yeri adapter ile verilir.
 // adapter: { read(): Promise<string|null>, write(text): Promise<void> }. write çağrıları beklenmeden art arda yapılabilir;
 // adapter çağrı sırasını korumalıdır (son çağrı kazanır). Böylece pencere hemen kapansa da son değişiklik yola çıkmış olur.

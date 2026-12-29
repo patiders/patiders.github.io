@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 /* Görseller 2: cebir, fonksiyonlar, analiz, lineer cebir, istatistik, ayrık ve ileri konular */
 const pay = (c, p, g, k) => { for (const h in p.p || {}) { const [mn, mx, v, st = .1] = p.p[h]; k[h] = v; c.slider(p.ad && p.ad[h] || `$${h}$`, mn, mx, st, v, q => { k[h] = q; g.yenile(); }); } };
 

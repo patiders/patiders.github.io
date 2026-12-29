@@ -1,3 +1,4 @@
+/*! © 2026 Patiders · https://patiders.github.io · Tüm hakları saklıdır. İzinsiz kopyalanamaz, değiştirilip yayımlanamaz. Ayrıntı: LISANS.txt */
 /* Görseller 1: sayılar, dört işlem, kesirler, geometri, veri */
 const F = (v, d = 2) => M.fmt(v, d);
 
