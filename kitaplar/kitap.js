@@ -1,5 +1,5 @@
 'use strict';
-/* Ortak okuma sayfası: İngilizce, Almanca ve İspanyolca kursları buraya bağlanır. Adres: #en, #de, #es, #en/umbrella/0 (bölüm), #en/umbrella/son */
+/* Ortak okuma sayfası: İngilizce, Almanca ve İspanyolca kursları buraya bağlanır. Adres: boş (dil seçimi), #en, #de, #es, #en/umbrella/0 (bölüm), #en/umbrella/son */
 const KITAP = {};
 const KITAPLIK = () => {
   const $ = s => document.querySelector(s), E = $('#e'), AN = 'kitaplar';
@@ -44,10 +44,15 @@ const KITAPLIK = () => {
   let ipZ; const ipucu = (m, sn = 4) => { const a = $('#acik'); a.innerHTML = m; a.hidden = false; clearTimeout(ipZ); ipZ = setTimeout(() => a.hidden = true, sn * 1000); };
 
   // Ekranlar
+  const SIM = { en: 'ingilizce.png', de: 'almanca.png', es: 'ispanyolca.svg' };
+  function diller() {
+    document.title = 'Kitaplık'; E.className = 'raf';
+    E.innerHTML = `<a class="don" href="../index.html#dil">${ik('geri')}Ana sayfa</a><h1>Kitaplık</h1><p class="alt">Hangi dilde okumak istersin?</p><ul class="dl">${Object.keys(DIL).map(d => { const K = KITAP[d], bt = K.filter(k => D[d][k.id]?.d !== undefined).length; return `<li><a href="#${d}" class="dl-${d}"><img src="../simgeler/${SIM[d]}" alt="" width="64" height="64"><b>${DIL[d].ad}</b><small>${K.length} kitap${bt ? `, ${bt} tanesi bitti` : ''}</small></a></li>`; }).join('')}</ul>`;
+  }
   function raf(d) {
     const L = DIL[d], K = KITAP[d], O = D[d], son = K.filter(k => O[k.id] && O[k.id].d === undefined).sort((a, b) => O[b.id].t - O[a.id].t)[0], bt = K.filter(k => O[k.id]?.d !== undefined).length;
     document.title = L.ad + ' kitaplar';
-    E.className = 'raf'; E.innerHTML = `<a class="don" href="${L.url}">${ik('geri')}${L.kurs}</a><h1>${L.ad} kitaplar</h1><p class="alt">Seviyeni seç, okumaya başla. Altı çizili kelimeye dokununca anlamı çıkar.${bt ? ` ${K.length} kitaptan ${bt} tanesini bitirdin.` : ''}</p>
+    E.className = 'raf'; E.innerHTML = `<div class="yol"><a class="don" href="#">${ik('geri')}Bütün diller</a><a class="don" href="${L.url}">${L.kurs}</a></div><h1>${L.ad} kitaplar</h1><p class="alt">Seviyeni seç, okumaya başla. Altı çizili kelimeye dokununca anlamı çıkar.${bt ? ` ${K.length} kitaptan ${bt} tanesini bitirdin.` : ''}</p>
     ${son ? `<a class="surdur" href="#${d}/${son.id}/${O[son.id].b}">${kapak(son, K.indexOf(son))}<span><small>Kaldığın yerden devam et</small><b lang="${d}">${kac(son.ad)}</b><small>${O[son.id].b + 1}. bölüm / ${son.b.length}</small></span></a>` : ''}
     <nav class="atla" aria-label="Seviyeler">${[1, 2, 3].map(s => `<button data-s="${s}">${SV[s][0]} <small>${SV[s][1]}</small></button>`).join('')}</nav>
     ${[1, 2, 3].map(s => `<section id="s${s}"><h2>${SV[s][0]} <small>${SV[s][1]}</small></h2><p class="alt">${SV[s][2]}</p><ul>${K.map((k, i) => k.s !== s ? '' : `<li><a href="#${d}/${k.id}/${O[k.id] && O[k.id].d === undefined ? O[k.id].b : 0}"><span lang="${d}">${kapak(k, i)}</span><b>${kac(k.tr)}</b><small>${O[k.id]?.d !== undefined ? `<i class="ok">${ik('tik')}</i>Bitti, ${O[k.id].d} / 3 doğru` : O[k.id] ? `${O[k.id].b + 1}. bölümdesin` : sure(k) + ' dakika'}</small></a></li>`).join('')}</ul></section>`).join('')}`;
@@ -88,9 +93,9 @@ const KITAPLIK = () => {
   let onceki = '', kay = {};
   function ciz() {
     sus(); $('#acik').hidden = true; if (/^#(en|de|es)$/.test(onceki)) kay[onceki] = kayY;
-    const [d0, id, b] = location.hash.slice(1).split('/'), d = DIL[d0] ? d0 : 'en', k = KITAP[d].find(x => x.id === id); document.documentElement.dataset.dil = d;
-    if (!k) raf(d); else if (b === 'son') sorular(d, k); else bolum(d, k, /^\d+$/.test(b) ? Math.min(+b, k.b.length - 1) : 0);
-    onceki = location.hash || '#en'; scrollTo(0, k ? 0 : kay['#' + d] || 0);
+    const [d0, id, b] = location.hash.slice(1).split('/'), d = Object.hasOwn(DIL, d0) ? d0 : '', k = d && KITAP[d].find(x => x.id === id); document.documentElement.dataset.dil = d;
+    if (!d) diller(); else if (!k) raf(d); else if (b === 'son') sorular(d, k); else bolum(d, k, /^\d+$/.test(b) ? Math.min(+b, k.b.length - 1) : 0);
+    onceki = location.hash; scrollTo(0, k ? 0 : kay['#' + d] || 0);
   }
   let kayY = 0; addEventListener('scroll', () => { if (E.className === 'raf') kayY = scrollY; }, { passive: true }); try { history.scrollRestoration = 'manual'; } catch { }
   addEventListener('hashchange', ciz); addEventListener('pagehide', sus); SS?.getVoices(); ciz();
