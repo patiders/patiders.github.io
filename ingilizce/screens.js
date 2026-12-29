@@ -174,6 +174,7 @@ EKRAN.ana = kok => {
   if (t) o.push({ em: t.x.e, b: 'Kelime: ' + t.x.ad, y: `${bilinen(t.no)} / ${t.x.w.length} kelime öğrendin.`, go: 'kelime', a: t.no });
   if (k) o.push({ em: k.x.e, b: 'Konuşma: ' + k.x.ad, y: k.x.y, go: 'konusma', a: k.no });
   if (r) o.push({ s: r.x.k === 'dinleme' ? 'headphones' : 'file-text', b: (r.x.k === 'dinleme' ? 'Dinleme: ' : 'Okuma: ') + r.x.ad, y: 'Kısa bir metin ve birkaç soru.', go: 'okuma', a: r.no });
+  if (DIL.kod === 'en') o.splice(2, 1, { s: 'library', b: 'Hikâye kitapları', y: 'Giriş, orta ve ileri düzeyde 21 kısa kitap. Oku ya da dinle.', go: 'kitaplar' });
   kok.innerHTML = w(`${ust(selam + (S.ad ? ', ' + S.ad : '') + '!', yeni ? 'İlk dersin hazır. Yaklaşık 5 dakika sürer.' : hp >= 100 ? 'Bugünkü hedefine ulaştın. Harika!' : 'Kaldığın yerden devam edelim.')}${kart}
   <div class="card row" style="margin-top:1rem;gap:1.3rem"><div class="ring" style="--p:${hp}" role="img" aria-label="Günlük hedef: yüzde ${hp}"><span>%${hp}</span></div><div style="flex:1;min-width:min(11rem,100%)"><b>Bugünkü hedef</b><br><span class="mut">${g.p} / ${S.hedef} puan${hp < 100 ? `, ${S.hedef - g.p} puan kaldı` : ''}</span></div><div class="row" style="flex:1;min-width:min(13rem,100%);flex-wrap:nowrap"><span style="font-size:1.6rem;color:var(--amb)">${ic('flame')}</span><span>${n ? `<b>${n} gün üst üste</b><br><span class="mut">${g.p >= ESIK ? 'Bugün de çalıştın.' : `Seriyi korumak için bugün ${ESIK} puan topla.`}</span>` : `<b>Serini başlat</b><br><span class="mut">Bugün ${ESIK} puan topla, yarın devam et.</span>`}</span></div></div>
   ${o.length ? `<div class="sec"><h2>Başka ne yapabilirsin?</h2></div><div class="grid g3">${o.slice(0, 3).map(kutu).join('')}</div>` : ''}`);
@@ -191,12 +192,15 @@ EKRAN.dersler = (kok, arg) => {
 };
 
 /* ---- çalış ---- */
+// Kitaplar ayrı sayfada, Almanca kursuyla ortak (../kitaplar)
+EKRAN.kitaplar = () => { location.href = '../kitaplar/index.html#en'; };
 EKRAN.calis = kok => {
   const r = k => { const x = D.reads.map((y, i) => [y, i]).filter(([y]) => y.k === k); return `${x.filter(([, i]) => S.oku[i] !== undefined).length} / ${x.length}`; };
   kok.innerHTML = w(`${ust('Çalış', 'Bugün neyi geliştirmek istersin?')}<div class="grid">${[
     { s: 'graduation-cap', b: 'Kelimeler', y: 'Konulara göre kelimeler, kartlar ve eşleştirme oyunu.', go: 'kelime' },
     { s: 'messages-square', b: 'Günlük konuşmalar', y: `Kafede, doktorda, yolda: dinle ve rol yap. Biten: ${D.talks.filter((x, i) => S.konus[i]).length} / ${D.talks.length}`, go: 'konusma' },
     { s: 'file-text', b: 'Okuma', y: `Kısa metinler ve sorular. Biten: ${r('okuma')}`, go: 'okuma', a: 'okuma' },
+    ...(DIL.kod === 'en' ? [{ s: 'library', b: 'Hikâye kitapları', y: 'Giriş, orta ve ileri düzeyde 21 kısa kitap. Oku ya da dinle.', go: 'kitaplar' }] : []),
     { s: 'headphones', b: 'Dinleme', y: `Metni görmeden dinle, soruları yanıtla. Biten: ${r('dinleme')}`, go: 'okuma', a: 'dinleme' },
     { s: 'pen-line', b: 'Yazma', y: `Örnekli küçük yazı görevleri. Biten: ${D.writes.filter((x, i) => S.yaz[i]?.b).length} / ${D.writes.length}`, go: 'yazma' },
     { s: 'audio-lines', b: 'Telaffuz', y: 'Karışan sesleri ayırt et ve kendin söyle.', go: 'telaffuz' },
