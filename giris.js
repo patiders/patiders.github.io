@@ -115,7 +115,7 @@ sinavCiz();
 /* ---- Arama ---- */
 const kucuk = s => s.toLocaleLowerCase('tr'), ara = $('#ara'), sonuc = $('#sonuc');
 // Matematik yalnızca TYT & AYT'de görünür; arama ve "Kaldığın yer" için satırı #aramaMat şablonunda durur.
-const KATALOG = kapilar.flatMap(k => [...k.querySelectorAll('.uyg > li'), ...(k.querySelector('template')?.content.children || [])].map(li => ({ li, m: kucuk(li.textContent + ' ' + k.querySelector('.ac-btn').textContent) })));
+const KATALOG = kapilar.flatMap(k => [...k.querySelectorAll('.uyg > li'), ...(k.querySelector('template')?.content.children || [])].map(li => ({ li, m: kucuk(li.textContent + ' ' + k.querySelector('.ac-btn b').textContent) })));
 const YAKINDA = [...new Set([...SINAV.TYT, ...Object.values(SINAV.AYT).flat()].filter(x => !x[2]).map(x => x[0]))];
 function kopyala(li) { const y = li.cloneNode(true); y.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); y.querySelectorAll('.secti').forEach(x => x.classList.remove('secti')); return y; }
 ara.oninput = () => {
