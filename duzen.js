@@ -28,7 +28,7 @@
     const d = oku(), t = tarih(gun()), k = d.days[t] = nesne(d.days[t]) || {}, once = oran(d, t);
     k.h = Array.from({ length: EN_COK }, (_, x) => Array.isArray(k.h) && typeof k.h[x] === 'boolean' ? k.h[x] : null); k.h[i] = v || null; if (!yaz(d)) return ciz();
     const simdi = oran(d, t); ozet(d); mesaj('Kaydedildi.');
-    if (v) { hal('mutlu', 1400); if (simdi === 1 && once < 1) { for (let x = 0; x < 5; x++) setTimeout(() => kalp(150 + x * 40, 110), x * 120); soyle('Bugünü tamamladın, helal!', 6000); } }
+    if (v) { hal('mutlu', 1400); if (simdi === 1 && once < 1) { for (let x = 0; x < 5; x++) setTimeout(() => kalp(160 + x * 35, 110), x * 120); soyle('Bugünü tamamladın, helal!', 6000); } }
   }
   function ekle(ad) {
     ad = ad.trim().slice(0, 60); if (!ad) return; const d = oku(), h = d.settings.habits;
@@ -81,7 +81,7 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !duzenle) ciz(); });
 
   /* ---- Tüm ilerlemenin yedeği ---- */
-  const IZINLI = /^(kd-data|unutma-veri|unutma-bildirim|matematik-ilerleme|kivilcim|ingilizce-yolu-[a-z]{2,3}|iy-dil|almanca-yolu|kitaplar|tuse\.v1|morsUstasi\.v1|yarim|pati-ehliyet|giris-tema|kedi-sevgi)$/, METIN = /^(iy-dil|giris-tema|kedi-sevgi)$/;
+  const IZINLI = /^(kd-data|unutma-veri|unutma-bildirim|matematik-ilerleme|kivilcim|ingilizce-yolu-[a-z]{2,3}|iy-dil|almanca-yolu|ispanyolca-yolu|kitap-gunlugu|giris-odak|son-acilan|kitaplar|tuse\.v1|morsUstasi\.v1|yarim|pati-ehliyet|giris-tema|kedi-sevgi)$/, METIN = /^(iy-dil|giris-tema|kedi-sevgi)$/;
   const fotoDb = () => new Promise((r, x) => { const q = indexedDB.open('unutma', 1); q.onupgradeneeded = () => q.result.createObjectStore('foto'); q.onsuccess = () => r(q.result); q.onerror = () => x(q.error); });
   const fotoIs = async (tur, f) => { const db = await fotoDb(); try { return await new Promise((r, x) => { const t = db.transaction('foto', tur), c = f(t.objectStore('foto')); t.oncomplete = () => r(c); t.onerror = t.onabort = () => x(t.error); }); } finally { db.close(); } };
   const yMesaj = m => { $('#yedekMesaj').textContent = m; };
@@ -97,7 +97,7 @@
     for (const [k, v] of Object.entries(y.veri)) {
       if (!IZINLI.test(k) || typeof v !== 'string') continue;
       if (METIN.test(k)) { if (/^[a-z0-9]{1,12}$/.test(v)) yeni.push([k, v]); continue; }
-      try { const o = JSON.parse(v); if (o && typeof o === 'object') yeni.push([k, /^(kd-data|unutma-veri|morsUstasi\.v1|yarim|pati-ehliyet)$/.test(k) ? JSON.stringify(WEB.temizle(o)) : v]); } catch { }
+      try { const o = JSON.parse(v); if (o && typeof o === 'object') yeni.push([k, /^(kd-data|unutma-veri|morsUstasi\.v1|yarim|pati-ehliyet|kitap-gunlugu)$/.test(k) ? JSON.stringify(WEB.temizle(o)) : v]); } catch { }
     }
     if (!yeni.length) return yMesaj('Yedekte yüklenecek bir şey yok.');
     if (!confirm(`${y.tarih ? new Date(y.tarih).toLocaleDateString('tr-TR') + ' tarihli yedek' : 'Yedek'} yüklensin mi? Bu cihazdaki ilerlemenin yerine geçer.`)) return;
@@ -106,7 +106,7 @@
       for (const [k, v] of yeni) localStorage.setItem(k, v);
       const f = Object.entries(nesne(y.foto) || {}).filter(([a, b]) => /^[\w.-]{1,120}$/.test(a) && typeof b === 'string'); if (f.length) await fotoIs('readwrite', s => { for (const [a, b] of f) s.put(b, a); });
     } catch { for (const [k, v] of eski) try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { } return yMesaj('Yedek yüklenemedi, eski ilerlemen duruyor.'); }
-    ciz(); yMesaj('Yedek yüklendi, kaldığın yerden sürdürebilirsin.');
+    ciz(); dispatchEvent(new Event('yedek-yuklendi')); yMesaj('Yedek yüklendi, kaldığın yerden sürdürebilirsin.');
   };
   ciz();
 })();

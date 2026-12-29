@@ -1,17 +1,17 @@
 'use strict';
-/* Ortak okuma sayfası: İngilizce ve Almanca kursları buraya bağlanır. Adres: #en, #de, #en/umbrella/0 (bölüm), #en/umbrella/son */
+/* Ortak okuma sayfası: İngilizce, Almanca ve İspanyolca kursları buraya bağlanır. Adres: #en, #de, #es, #en/umbrella/0 (bölüm), #en/umbrella/son */
 const KITAP = {};
 const KITAPLIK = () => {
   const $ = s => document.querySelector(s), E = $('#e'), AN = 'kitaplar';
-  const DIL = { en: { ad: 'İngilizce', kurs: 'İngilizce Yolu', url: '../ingilizce/index.html', bcp: 'en-GB' }, de: { ad: 'Almanca', kurs: 'Almanca Yolu', url: '../almanca/index.html', bcp: 'de-DE' } };
+  const DIL = { en: { ad: 'İngilizce', kurs: 'İngilizce Yolu', url: '../ingilizce/index.html', bcp: 'en-GB' }, de: { ad: 'Almanca', kurs: 'Almanca Yolu', url: '../almanca/index.html', bcp: 'de-DE' }, es: { ad: 'İspanyolca', kurs: 'İspanyolca Yolu', url: '../ispanyolca/index.html', bcp: 'es-ES' } };
   const SV = [, ['Giriş', 'A1–A2', 'Kısa cümleler. Her paragrafın Türkçesi var.'], ['Orta', 'B1', 'Daha uzun hikâyeler. Takılınca Türkçesine bak.'], ['İleri', 'B2 ve üstü', 'Tam çeviri yok, zor kelimelerin anlamı var.']];
   const kac = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   // Kayıt: { en: { id: { b: son bölüm, d: doğru sayısı, t: zaman } }, yazi, hiz }
-  let D; const bos = () => ({ en: {}, de: {}, yazi: 1, hiz: .9 });
+  let D; const bos = () => ({ en: {}, de: {}, es: {}, yazi: 1, hiz: .9 });
   const oku = () => {
     D = bos(); let x = null; try { x = JSON.parse(localStorage.getItem(AN)); } catch { }
     if (!x || typeof x !== 'object') return;
-    for (const d of ['en', 'de']) for (const k of KITAP[d]) { const o = x[d] && Object.prototype.hasOwnProperty.call(x[d], k.id) ? x[d][k.id] : null; if (o && Number.isInteger(o.b) && o.b >= 0) D[d][k.id] = { b: Math.min(o.b, k.b.length - 1), t: +o.t || 0, ...(Number.isInteger(o.d) && o.d >= 0 && o.d <= 3 ? { d: o.d } : {}) }; }
+    for (const d of ['en', 'de', 'es']) for (const k of KITAP[d]) { const o = x[d] && Object.prototype.hasOwnProperty.call(x[d], k.id) ? x[d][k.id] : null; if (o && Number.isInteger(o.b) && o.b >= 0) D[d][k.id] = { b: Math.min(o.b, k.b.length - 1), t: +o.t || 0, ...(Number.isInteger(o.d) && o.d >= 0 && o.d <= 3 ? { d: o.d } : {}) }; }
     if ([0, 1, 2].includes(x.yazi)) D.yazi = x.yazi; if ([.7, .9, 1.05].includes(x.hiz)) D.hiz = x.hiz;
   };
   const yaz = () => { try { localStorage.setItem(AN, JSON.stringify(D)); } catch { } };
@@ -87,7 +87,7 @@ const KITAPLIK = () => {
   }
   let onceki = '', kay = {};
   function ciz() {
-    sus(); $('#acik').hidden = true; if (/^#(en|de)$/.test(onceki)) kay[onceki] = kayY;
+    sus(); $('#acik').hidden = true; if (/^#(en|de|es)$/.test(onceki)) kay[onceki] = kayY;
     const [d0, id, b] = location.hash.slice(1).split('/'), d = DIL[d0] ? d0 : 'en', k = KITAP[d].find(x => x.id === id); document.documentElement.dataset.dil = d;
     if (!k) raf(d); else if (b === 'son') sorular(d, k); else bolum(d, k, /^\d+$/.test(b) ? Math.min(+b, k.b.length - 1) : 0);
     onceki = location.hash || '#en'; scrollTo(0, k ? 0 : kay['#' + d] || 0);
